@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Killington 26/27 官方核验互动雪道地图</title>
+  <title>Killington & Pico 26/27 双雪场互动雪道地图</title>
   <style>
     /* ==========================================================================
-       1. BASE & ALPINE DARK-SLATE THEME (ZERO EXTERNAL DEPENDENCIES)
+       1. ALPINE DARK-SLATE THEME & SAFE-AREA VARIABLES
        ========================================================================== */
     :root {
-      --bg-deep: #0b1120;
-      --bg-slate: #111827;
+      --bg-deep: #090f1d;
       --bg-glass: rgba(15, 23, 42, 0.86);
       --bg-card: rgba(15, 23, 42, 0.95);
-      --border-glass: rgba(148, 163, 184, 0.22);
+      --border-glass: rgba(148, 163, 184, 0.24);
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
@@ -52,7 +51,7 @@
       width: 100dvw;
       height: 100dvh;
       overflow: hidden;
-      background: radial-gradient(circle at 55% 18%, #1e293b 0%, #0f172a 55%, #090e1a 100%);
+      background: radial-gradient(circle at 52% 16%, #1e293b 0%, #0f172a 56%, #070b14 100%);
     }
 
     .no-scrollbar {
@@ -64,12 +63,12 @@
     }
 
     /* ==========================================================================
-       2. PORTRAIT ORIENTATION SUGGESTION BANNER
+       2. PORTRAIT ROTATION HINT BANNER
        ========================================================================== */
     .portrait-banner {
       display: none;
       position: fixed;
-      top: calc(max(6px, var(--safe-top)) + 50px);
+      top: calc(max(6px, var(--safe-top)) + 52px);
       left: 50%;
       transform: translateX(-50%);
       z-index: 65;
@@ -84,7 +83,7 @@
       font-weight: 600;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
       white-space: nowrap;
     }
 
@@ -109,53 +108,59 @@
     }
 
     /* ==========================================================================
-       3. ULTRA-COMPACT FLOATING TOP BAR (42px HEIGHT)
+       3. COMPACT FLOATING TOP BAR (44px) WITH RESORT SWITCHER
        ========================================================================== */
     .top-bar {
       position: fixed;
       top: max(6px, var(--safe-top));
       left: max(8px, var(--safe-left));
       right: max(8px, var(--safe-right));
-      height: 42px;
+      height: 44px;
       z-index: 45;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 6px 4px 10px;
+      gap: 8px;
+      padding: 4px 6px 4px 6px;
       background: var(--bg-glass);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-glass);
       border-radius: 999px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
     }
 
-    .brand-group {
-      display: flex;
+    /* Prominent Resort Switcher Pill */
+    .resort-switcher {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      padding-right: 7px;
-      border-right: 1px solid rgba(148, 163, 184, 0.22);
-    }
-
-    .brand-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      white-space: nowrap;
-    }
-
-    .verified-badge {
-      background: rgba(34, 197, 94, 0.18);
-      border: 1px solid rgba(34, 197, 94, 0.55);
-      color: #86efac;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       border-radius: 999px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .resort-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
       white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .resort-btn.active {
+      background: #38bdf8;
+      color: #090f1d;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+
+    .resort-btn:active {
+      transform: scale(0.95);
     }
 
     .filter-strip {
@@ -192,42 +197,21 @@
       box-shadow: 0 2px 10px rgba(248, 250, 252, 0.24);
     }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      padding-left: 6px;
-      border-left: 1px solid rgba(148, 163, 184, 0.22);
-    }
-
-    .action-btn {
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(30, 41, 59, 0.85);
-      color: #f8fafc;
-      font-size: 11.5px;
+    .top-reset {
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      font-size: 11px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
-    .action-btn:active {
+    .top-reset:active {
       transform: scale(0.94);
-    }
-
-    .action-btn.active {
-      background: #38bdf8;
-      color: #0f172a;
-      border-color: #38bdf8;
-    }
-
-    .action-btn.reset-btn {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(245, 158, 11, 0.48);
-      color: #fde68a;
     }
 
     /* ==========================================================================
@@ -251,13 +235,14 @@
     }
 
     .trail-group.dimmed {
-      opacity: 0.16;
+      opacity: 0.15;
     }
 
     .trail-group.soft-dim {
-      opacity: 0.36;
+      opacity: 0.35;
     }
 
+    /* Generous 26px invisible hitbox for iPhone fingers */
     .trail-hit {
       fill: none;
       stroke: transparent;
@@ -269,7 +254,7 @@
 
     .trail-casing {
       fill: none;
-      stroke: rgba(9, 14, 26, 0.82);
+      stroke: rgba(7, 11, 20, 0.85);
       stroke-linecap: round;
       stroke-linejoin: round;
       pointer-events: none;
@@ -289,17 +274,17 @@
       stroke-width: 9.5;
       stroke-dasharray: 7 7;
       stroke-linecap: round;
-      opacity: 0.52;
+      opacity: 0.56;
       pointer-events: none;
     }
 
     .trail-selected-halo {
       fill: none;
       stroke: #fbbf24;
-      stroke-width: 13;
+      stroke-width: 13.5;
       stroke-linecap: round;
       stroke-linejoin: round;
-      opacity: 0.55;
+      opacity: 0.58;
       pointer-events: none;
       animation: goldenPulse 1.5s ease-in-out infinite;
     }
@@ -316,7 +301,7 @@
 
     @keyframes goldenPulse {
       0%, 100% { opacity: 0.38; stroke-width: 11; }
-      50% { opacity: 0.82; stroke-width: 15; }
+      50% { opacity: 0.85; stroke-width: 15.5; }
     }
 
     @keyframes antsFlow {
@@ -329,103 +314,39 @@
     }
 
     /* ==========================================================================
-       5. BOTTOM-LEFT PEAK QUICK-JUMP & BOTTOM-RIGHT ZOOM CONTROLS
+       5. RESORT STATS BADGE & ACTIVE ROUTE BANNER (TOP-LEFT UNDER BAR)
        ========================================================================== */
-    .peak-jump-bar {
+    .info-pill {
       position: fixed;
+      top: calc(max(6px, var(--safe-top)) + 50px);
       left: max(10px, var(--safe-left));
-      bottom: max(10px, var(--safe-bottom));
-      z-index: 35;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 6px;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glass);
+      z-index: 34;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 999px;
-      overflow-x: auto;
-      max-width: calc(100dvw - 140px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
-    }
-
-    .peak-pill {
-      border: none;
-      background: transparent;
+      padding: 4px 10px;
+      font-size: 10.5px;
       color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 999px;
+      pointer-events: none;
       white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .peak-pill:active,
-    .peak-pill.active {
-      background: rgba(56, 189, 248, 0.22);
-      color: #ffffff;
-    }
-
-    .zoom-controls {
-      position: fixed;
-      right: max(10px, var(--safe-right));
-      bottom: max(10px, var(--safe-bottom));
-      z-index: 35;
-      display: flex;
-      align-items: center;
-      background: var(--bg-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-glass);
-      border-radius: 999px;
-      overflow: hidden;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
-    }
-
-    .zoom-btn {
-      width: 34px;
-      height: 32px;
-      border: none;
-      background: transparent;
-      color: #f8fafc;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .zoom-btn:active {
-      background: rgba(255, 255, 255, 0.16);
-    }
-
-    .zoom-sep {
-      width: 1px;
-      height: 16px;
-      background: rgba(148, 163, 184, 0.25);
-    }
-
-    /* ==========================================================================
-       6. ACTIVE ROUTE BANNER (TOP-LEFT UNDER BAR)
-       ========================================================================== */
     .route-banner {
       position: fixed;
-      top: calc(max(6px, var(--safe-top)) + 48px);
+      top: calc(max(6px, var(--safe-top)) + 50px);
       left: max(10px, var(--safe-left));
       z-index: 38;
-      max-width: 320px;
-      background: rgba(15, 23, 42, 0.92);
+      max-width: 330px;
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.5);
       border-radius: 14px;
       padding: 8px 12px;
       color: #f8fafc;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -465,21 +386,130 @@
     }
 
     /* ==========================================================================
-       7. RIGHT-SIDE SLIDE-IN DETAIL CARD & ROUTES POPOVER (280px–310px)
+       6. BOTTOM FLOATING BAR (PEAK JUMP + FEATURED ROUTES) & ZOOM CONTROLS
+       ========================================================================== */
+    .bottom-left-bar {
+      position: fixed;
+      left: max(10px, var(--safe-left));
+      bottom: max(10px, var(--safe-bottom));
+      z-index: 36;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100dvw - 148px);
+    }
+
+    .routes-toggle-btn {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #7dd3fc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      transition: all 0.16s ease;
+    }
+
+    .routes-toggle-btn.active {
+      background: #38bdf8;
+      color: #090f1d;
+    }
+
+    .peak-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      overflow-x: auto;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    .peak-pill {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .peak-pill:active,
+    .peak-pill.active {
+      background: rgba(56, 189, 248, 0.24);
+      color: #ffffff;
+    }
+
+    .zoom-controls {
+      position: fixed;
+      right: max(10px, var(--safe-right));
+      bottom: max(10px, var(--safe-bottom));
+      z-index: 36;
+      display: flex;
+      align-items: center;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    .zoom-btn {
+      width: 34px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .zoom-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    /* ==========================================================================
+       7. RIGHT-SIDE SLIDE-OVER DETAIL DRAWER & ROUTES MENU
        ========================================================================== */
     .side-panel {
       position: fixed;
-      top: calc(max(6px, var(--safe-top)) + 48px);
+      top: calc(max(6px, var(--safe-top)) + 50px);
       right: max(8px, var(--safe-right));
-      width: min(306px, calc(100dvw - 16px));
-      max-height: calc(100dvh - max(6px, var(--safe-top)) - max(10px, var(--safe-bottom)) - 96px);
+      width: min(312px, calc(100dvw - 16px));
+      max-height: calc(100dvh - max(6px, var(--safe-top)) - max(10px, var(--safe-bottom)) - 102px);
       z-index: 50;
       background: var(--bg-card);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.58);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -514,10 +544,10 @@
 
     .trail-title {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.22;
+      line-height: 1.24;
     }
 
     .badge-row {
@@ -564,7 +594,7 @@
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 7px;
+      gap: 6px;
       margin-bottom: 9px;
     }
 
@@ -582,7 +612,7 @@
     }
 
     .stat-val {
-      font-size: 12px;
+      font-size: 11.8px;
       font-weight: 700;
       color: #f8fafc;
     }
@@ -613,8 +643,8 @@
     }
 
     .guide-box.caution {
-      background: rgba(120, 53, 15, 0.28);
-      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(120, 53, 15, 0.3);
+      border: 1px solid rgba(245, 158, 11, 0.55);
       color: #fef3c7;
     }
 
@@ -680,28 +710,27 @@
 <body>
   <div class="app-shell">
 
-    <!-- 1. PORTRAIT SUGGESTION BANNER -->
+    <!-- 1. PORTRAIT ROTATION HINT -->
     <div id="portrait-banner" class="portrait-banner">
       <span>📱 建议横屏使用 iPhone 以获得最佳地图视野</span>
       <button id="dismiss-portrait" aria-label="关闭提示">✕</button>
     </div>
 
-    <!-- 2. ULTRA-COMPACT FLOATING TOP BAR (42px) -->
+    <!-- 2. COMPACT FLOATING TOP BAR (44px) -->
     <header class="top-bar">
-      <div class="brand-group">
-        <span class="brand-title">Killington 26/27</span>
-        <span class="verified-badge">官方核验</span>
+      <div class="resort-switcher" role="tablist" aria-label="雪场切换">
+        <button id="sw-pico" class="resort-btn active" role="tab" aria-selected="true">⛰️ Pico</button>
+        <button id="sw-killington" class="resort-btn" role="tab" aria-selected="false">🏔️ Killington</button>
       </div>
 
       <div id="filter-strip" class="filter-strip no-scrollbar"></div>
 
-      <div class="top-actions">
-        <button id="btn-routes" class="action-btn">路线</button>
-        <button id="btn-reset" class="action-btn reset-btn">重置</button>
-      </div>
+      <button id="btn-reset" class="top-reset">重置</button>
     </header>
 
-    <!-- 3. ACTIVE PRESET ROUTE BANNER -->
+    <!-- 3. SUBTLE RESORT STATS PILL / ACTIVE ROUTE BANNER -->
+    <div id="resort-stats-pill" class="info-pill"></div>
+
     <div id="route-banner" class="route-banner">
       <div>
         <div id="route-banner-title" class="route-banner-title"></div>
@@ -710,12 +739,12 @@
       <button id="close-route-banner" class="icon-close" aria-label="退出路线">✕</button>
     </div>
 
-    <!-- 4. FULL-BLEED INTERACTIVE SVG SKI MAP -->
+    <!-- 4. FULL-SCREEN INTERACTIVE SVG MAP -->
     <svg id="map-canvas" viewBox="0 0 1680 900" preserveAspectRatio="xMidYMid meet">
       <defs>
         <linearGradient id="mtnFill" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#334155" />
-          <stop offset="48%" stop-color="#1e293b" />
+          <stop offset="50%" stop-color="#1e293b" />
           <stop offset="100%" stop-color="#0f172a" />
         </linearGradient>
         <linearGradient id="ridgeShade" x1="0" y1="0" x2="1" y2="1">
@@ -728,47 +757,8 @@
       </defs>
 
       <g id="map-viewport">
-        <!-- Distant Alpine Silhouette -->
-        <path d="M -260 520 Q 120 350 380 410 T 910 170 T 1420 270 T 1950 470 L 1950 1150 L -260 1150 Z" fill="#1e293b" opacity="0.38" />
-
-        <!-- Killington 6-Peak Main Massif (Left-to-Right: Sunrise -> Bear -> South Ridge/Skye -> Killington Peak -> Snowdon -> Ramshead) -->
-        <path d="
-          M -120 760
-          L 48 520
-          Q 92 412 132 394
-          Q 195 408 265 436
-          Q 345 335 415 288
-          Q 480 302 552 314
-          Q 625 245 695 212
-          Q 775 182 835 142
-          Q 895 92 935 84
-          Q 995 102 1082 168
-          Q 1175 218 1265 204
-          Q 1355 220 1422 262
-          Q 1480 242 1532 234
-          Q 1615 300 1765 550
-          L 1800 1120
-          L -120 1120 Z"
-          fill="url(#mtnFill)" stroke="#475569" stroke-width="1.8" />
-
-        <!-- Mountain Ridge Shading -->
-        <path d="M 132 394 L 215 615 L 330 580 L 415 288 L 300 455 Z" fill="url(#ridgeShade)" />
-        <path d="M 415 288 L 510 560 L 695 212 L 580 415 Z" fill="url(#ridgeShade)" />
-        <path d="M 695 212 L 825 520 L 935 84 L 850 340 Z" fill="url(#ridgeShade)" />
-        <path d="M 935 84 L 1095 455 L 1265 204 L 1125 335 Z" fill="url(#ridgeShade)" />
-        <path d="M 1265 204 L 1360 565 L 1532 234 L 1418 415 Z" fill="url(#ridgeShade)" />
-
-        <!-- Subtle Topographic Contour Lines -->
-        <g stroke="#64748b" stroke-width="0.9" fill="none" opacity="0.28" stroke-dasharray="4 5">
-          <path d="M 65 555 Q 340 485 595 495 T 1090 455 T 1610 505" />
-          <path d="M 170 440 Q 470 375 755 352 T 1290 332 T 1615 392" />
-          <path d="M 425 322 Q 705 265 935 202 T 1425 282" />
-          <path d="M 730 225 Q 860 165 935 135 T 1185 218" />
-        </g>
-
-        <!-- Snowshed Beginner Zone Soft Glow -->
-        <path d="M 965 492 L 1235 638 L 1152 695 L 902 548 Z" fill="#22c55e" opacity="0.11" />
-
+        <!-- Dynamic Terrain Background Layer (Swapped per resort) -->
+        <g id="terrain-layer"></g>
         <!-- Dynamic Interactive Layers -->
         <g id="lifts-layer"></g>
         <g id="trails-layer"></g>
@@ -777,10 +767,13 @@
       </g>
     </svg>
 
-    <!-- 5. FLOATING BOTTOM-LEFT PEAK QUICK-JUMP BUTTONS -->
-    <div id="peak-jump-bar" class="peak-jump-bar no-scrollbar"></div>
+    <!-- 5. BOTTOM-LEFT FLOATING BAR: FEATURED ROUTES + QUICK PEAK JUMP -->
+    <div class="bottom-left-bar">
+      <button id="btn-routes" class="routes-toggle-btn">✨ 精选路线</button>
+      <div id="peak-jump-bar" class="peak-jump-bar no-scrollbar"></div>
+    </div>
 
-    <!-- 6. FLOATING BOTTOM-RIGHT ZOOM CONTROLS -->
+    <!-- 6. BOTTOM-RIGHT ZOOM CONTROLS -->
     <div class="zoom-controls">
       <button id="zoom-in" class="zoom-btn" aria-label="放大">+</button>
       <div class="zoom-sep"></div>
@@ -789,14 +782,14 @@
       <button id="zoom-fit" class="zoom-btn" aria-label="适应全图" style="font-size:11px;width:38px;">全图</button>
     </div>
 
-    <!-- 7. RIGHT-SIDE SLIDE-IN TRAIL DETAIL CARD -->
+    <!-- 7. RIGHT-SIDE SLIDE-OVER DETAIL DRAWER -->
     <aside id="detail-panel" class="side-panel" aria-label="雪道详情"></aside>
 
-    <!-- 8. RIGHT-SIDE SLIDE-IN PRESET ROUTES POPOVER -->
+    <!-- 8. RIGHT-SIDE SLIDE-OVER FEATURED ROUTES MENU -->
     <aside id="routes-panel" class="side-panel" aria-label="精选路线">
       <div class="panel-header">
         <div>
-          <h2 class="trail-title">✨ 26/27 官方核验路线</h2>
+          <h2 id="routes-panel-title" class="trail-title">✨ 精选路线</h2>
           <div style="font-size:11px;color:#94a3b8;margin-top:2px;">点击路线一键高亮并定位</div>
         </div>
         <button id="close-routes" class="panel-close" aria-label="关闭">✕</button>
@@ -808,405 +801,704 @@
 
   <script>
     /**************************************************************************
-     * 1. VERIFIED 2026–27 PEAKS, BASES, LIFTS & 36 OFFICIAL TRAILS
+     * 1. SHARED FILTER DEFINITIONS
      **************************************************************************/
-    const PEAKS = [
-      { name: "Sunrise Mtn 2,456'", x: 132, y: 382 },
-      { name: "Bear Mtn 3,262'", x: 415, y: 274 },
-      { name: "Skye Peak 3,800'", x: 695, y: 198 },
-      { name: "Killington Peak 4,241'", x: 935, y: 70 },
-      { name: "Snowdon Mtn 3,592'", x: 1265, y: 190 },
-      { name: "Ramshead Mtn 3,610'", x: 1532, y: 220 }
-    ];
-
-    const BASES = [
-      { name: "Skyeship Base 1,160'", x: 445, y: 838 },
-      { name: "Bear Base", x: 345, y: 582 },
-      { name: "K-1 Lodge 2,500'", x: 1055, y: 462 },
-      { name: "Snowshed Base 2,200'", x: 1185, y: 682 },
-      { name: "Ramshead Base 2,200'", x: 1352, y: 652 }
-    ];
-
-    const QUICK_PEAKS = [
-      { label: 'Snowshed', x: 1085, y: 585, scale: 2.05 },
-      { label: 'Ramshead', x: 1455, y: 445, scale: 1.75 },
-      { label: 'Snowdon', x: 1185, y: 345, scale: 1.85 },
-      { label: 'Skye Peak', x: 705, y: 440, scale: 1.55 },
-      { label: 'Bear/Sunrise', x: 325, y: 450, scale: 1.65 },
-      { label: 'K-1 Peak', x: 965, y: 235, scale: 1.8 }
-    ];
-
-    // All 18 Verified 2026–27 Official Lifts
-    const LIFTS = [
-      { name: 'Sunrise Village Triple', x1: 75, y1: 585, x2: 132, y2: 398 },
-      { name: 'Bear Mountain Quad', x1: 345, y1: 568, x2: 415, y2: 294 },
-      { name: 'South Ridge Quad', x1: 552, y1: 318, x2: 678, y2: 222 },
-      { name: 'Skye Peak Express Quad', x1: 368, y1: 568, x2: 685, y2: 218 },
-      { name: 'Skyeship Express Gondola Stage I', x1: 445, y1: 822, x2: 595, y2: 625 },
-      { name: 'Skyeship Express Gondola Stage II', x1: 595, y1: 625, x2: 695, y2: 218 },
-      { name: "Needle's Eye Express Quad", x1: 635, y1: 562, x2: 710, y2: 224 },
-      { name: 'Northbrook Quad', x1: 795, y1: 575, x2: 882, y2: 482 },
-      { name: 'Superstar Six', x1: 1032, y1: 455, x2: 722, y2: 218 },
-      { name: 'K-1 Express Gondola', x1: 1055, y1: 448, x2: 935, y2: 88 },
-      { name: 'North Ridge Quad', x1: 1058, y1: 248, x2: 965, y2: 108 },
-      { name: 'Canyon Quad', x1: 1020, y1: 372, x2: 948, y2: 118 },
-      { name: 'Snowdon Six Express (Bubble)', x1: 1072, y1: 448, x2: 1260, y2: 210 },
-      { name: 'Snowdon Quad', x1: 1090, y1: 454, x2: 1272, y2: 216 },
-      { name: 'Snowshed Express Quad', x1: 1182, y1: 668, x2: 955, y2: 510 },
-      { name: 'Snowshed Double', x1: 1196, y1: 664, x2: 985, y2: 525 },
-      { name: 'Learn To Carpet', x1: 1152, y1: 668, x2: 1098, y2: 632 },
-      { name: 'Ramshead Express Quad', x1: 1352, y1: 638, x2: 1528, y2: 244 },
-      { name: 'Progression Carpet I', x1: 1372, y1: 638, x2: 1412, y2: 598 }
-    ];
-
     const FILTERS = [
-      { id: 'all', label: '全部雪道' },
-      { id: 'zero', label: '🟢 零基础练手' },
-      { id: 'green-prog', label: '🟢 新手进阶绿道' },
-      { id: 'green-glade', label: '🌲 绿道树林/初级公园' },
-      { id: 'green-to-blue', label: '🔵 绿转蓝推荐' },
-      { id: 'caution', label: '⚠️ 标蓝/避坑提醒' },
-      { id: 'black', label: '⬛ 黑道参考' }
-    ];
-
-    // 36 Verified 2026–27 Official Killington Trails
-    const TRAILS = [
-      // === SNOWSHED AREA ===
-      {
-        id: 'learn-to-ski', name: 'Learn-to-Ski & Snowboard Area', rating: 'green', terrain: 'Groomed',
-        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 10°', length: '魔毯教学区',
-        lifts: 'Learn To Carpet',
-        guide: '纯零基础魔毯区，坡度极缓，适合第一天穿板练习推坡/犁式刹车。',
-        connected: ['snowshed-slope', 'yodeler'],
-        path: 'M 1095 628 C 1122 645 1142 658 1162 670', labelPos: { x: 1122, y: 664 }
-      },
-      {
-        id: 'snowshed-slope', name: 'Snowshed Slope', rating: 'green', terrain: 'Groomed',
-        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 14°', length: '3,719 ft',
-        lifts: 'Snowshed Express Quad / Snowshed Double',
-        guide: '全场最宽、最稳妥的零基础绿道，朝北雪质保持好，适合反复练稳刹车与基础转弯。',
-        connected: ['learn-to-ski', 'yodeler', 'highlander', 'easy-street'],
-        path: 'M 955 512 C 1028 558 1102 608 1178 662', labelPos: { x: 1058, y: 586 }
-      },
-      {
-        id: 'yodeler', name: 'Yodeler', rating: 'green', terrain: 'Groomed',
-        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 16°', length: 'Snowshed 侧坡',
-        lifts: 'Snowshed Express Quad',
-        guide: '紧邻 Snowshed Slope 侧边，人流更少，略微带一点坡度变化，适合脱离人堆练换刃。',
-        connected: ['snowshed-slope', 'highlander', 'idler'],
-        path: 'M 978 498 C 1055 540 1128 592 1196 650', labelPos: { x: 1105, y: 552 }
-      },
-      {
-        id: 'highlander', name: 'Highlander', rating: 'green', terrain: 'Groomed',
-        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 13°', length: '温和连接绿道',
-        lifts: 'Snowshed Express Quad',
-        guide: 'Snowshed 旁温和连接绿道，宽敞安静，适合新手稳步过渡。',
-        connected: ['snowshed-slope', 'yodeler', 'northbrook-trail'],
-        path: 'M 932 528 C 995 572 1068 620 1142 668', labelPos: { x: 1015, y: 618 }
-      },
-      {
-        id: 'idler', name: 'Idler', rating: 'green', terrain: 'Groomed',
-        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 9°', length: 'K-1 连接道',
-        lifts: 'Snowshed Express Quad',
-        guide: '极缓绿道，连接 K-1 与 Snowshed 方向（单板注意保持滑行速度）。',
-        connected: ['yodeler', 'great-northern-lower', 'caper'],
-        path: 'M 1058 472 C 1112 515 1158 565 1205 636', labelPos: { x: 1162, y: 518 }
-      },
-
-      // === RAMSHEAD AREA ===
-      {
-        id: 'easy-street', name: 'Easy Street', rating: 'green', terrain: 'Groomed',
-        cats: ['green-prog'], peak: 'Ramshead', pitch: 'Max 17°', length: '7,031 ft (1.3 mi)',
-        lifts: 'Ramshead Express Quad',
-        guide: 'Ramshead 招牌长绿道！官方纯绿道，宽阔视野好，但沿途与多条蓝道交叉，路口注意观察上方来人。',
-        connected: ['caper', 'header', 'treezy', 'lil-stash'],
-        path: 'M 1530 245 C 1605 330 1582 455 1502 542 C 1448 595 1395 624 1356 640', labelPos: { x: 1558, y: 442 }
-      },
-      {
-        id: 'caper', name: 'Caper', rating: 'green', terrain: 'Groomed',
-        cats: ['green-prog'], peak: 'Ramshead', pitch: 'Max 16°', length: '跨峰长绿道',
-        lifts: 'Ramshead Express Quad',
-        guide: '从 Ramshead 顶绕行至 Snowdon/K-1 方向的优美长绿道，弯道柔和，新手跨峰必滑。',
-        connected: ['easy-street', 'great-northern-lower', 'bunny-buster'],
-        path: 'M 1515 248 C 1432 292 1368 352 1345 452 C 1330 525 1335 588 1348 636', labelPos: { x: 1365, y: 365 }
-      },
-      {
-        id: 'treezy', name: 'Treezy', rating: 'green', terrain: 'Glade',
-        cats: ['green-glade'], peak: 'Ramshead', pitch: 'Max 16°', length: '官方绿道树林',
-        lifts: 'Ramshead Express Quad',
-        guide: '官方绿道级新手树林！树距宽松、坡度平缓，是东岸罕见的真正适合新手入门的树林道。',
-        connected: ['easy-street', 'squeeze-play', 'lil-stash'],
-        path: 'M 1525 415 C 1495 475 1460 530 1412 582', labelPos: { x: 1498, y: 508 }
-      },
-      {
-        id: 'lil-stash', name: "Lil' Stash", rating: 'green', terrain: 'Park',
-        cats: ['green-glade'], peak: 'Ramshead', pitch: 'Max 11°', length: '623 ft (XS/S/M)',
-        lifts: 'Ramshead Express Quad / Progression Carpet I',
-        guide: '官方绿道级自然地形公园 (XS/S/M)，包含温和木质小道具，新手和小朋友都能安全体验。',
-        connected: ['easy-street', 'treezy', 'timberline'],
-        path: 'M 1430 545 C 1412 572 1392 598 1372 622', labelPos: { x: 1415, y: 586 }
-      },
-      {
-        id: 'header', name: 'Header', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Ramshead', pitch: 'Max 19°', length: '993 ft vert',
-        lifts: 'Ramshead Express Quad',
-        guide: '【官方评级为蓝道】直下主道，坡度比 Easy Street 略陡但宽阔平整，非常适合在 Ramshead 完成绿转蓝过渡。',
-        connected: ['easy-street', 'timberline', 'bunny-buster'],
-        path: 'M 1524 252 C 1538 350 1502 452 1445 530 C 1405 582 1375 612 1355 636', labelPos: { x: 1488, y: 405 }
-      },
-      {
-        id: 'squeeze-play', name: 'Squeeze Play', rating: 'blue', terrain: 'Glade',
-        cats: ['green-glade', 'green-to-blue'], peak: 'Ramshead', pitch: 'Max 18°', length: '750 ft vert',
-        lifts: 'Ramshead Express Quad',
-        guide: '【官方评级为蓝道树林】极受欢迎的进阶新手树林，树距友好但比 Treezy 更长更陡，建议滑稳绿道后再进。',
-        connected: ['treezy', 'timberline', 'caper'],
-        path: 'M 1455 328 C 1425 385 1398 442 1378 505 C 1362 555 1355 602 1352 634', labelPos: { x: 1405, y: 455 }
-      },
-      {
-        id: 'timberline', name: 'Timberline', rating: 'blue', terrain: 'Park',
-        cats: ['green-to-blue'], peak: 'Ramshead', pitch: 'Max 21°', length: '4,139 ft (S/M/L)',
-        lifts: 'Ramshead Express Quad',
-        guide: '【官方评级为蓝道】带有 Timberline Park (S/M/L)，坡度略陡于 Header，适合想练中级弯或进公园的雪友。',
-        connected: ['header', 'squeeze-play', 'lil-stash'],
-        path: 'M 1508 256 C 1475 348 1442 442 1405 522 C 1380 572 1362 608 1352 634', labelPos: { x: 1445, y: 342 }
-      },
-      {
-        id: 'twister', name: 'Twister', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Ramshead', pitch: 'Max 21°', length: '中级蓝道',
-        lifts: 'Ramshead Express Quad',
-        guide: 'Ramshead 右侧经典中级蓝道，起伏有趣，适合巩固中级滑行节奏。',
-        connected: ['easy-street', 'header'],
-        path: 'M 1534 250 C 1568 335 1545 435 1472 522', labelPos: { x: 1545, y: 356 }
-      },
-
-      // === SNOWDON AREA ===
-      {
-        id: 'great-northern-lower', name: 'Great Northern - Lower', rating: 'green', terrain: 'Groomed',
-        cats: ['green-prog'], peak: 'Snowdon', pitch: 'Max 19°', length: '6,800 ft',
-        lifts: 'Snowdon Six Express / Snowdon Quad',
-        guide: '【官方仅下半段为绿道】从 Snowdon 中下段回 K-1/Snowshed 的主干绿道，宽窄交替，人流较集中。',
-        connected: ['great-northern-upper', 'bunny-buster', 'caper', 'idler'],
-        path: 'M 1218 278 C 1228 345 1172 405 1072 454', labelPos: { x: 1178, y: 406 }
-      },
-      {
-        id: 'bunny-buster', name: 'Bunny Buster (Upper & Lower)', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 18°', length: '3,585 ft',
-        lifts: 'Snowdon Six Express',
-        guide: '公认 Killington 最佳“绿转蓝”过渡道！坡度非常均匀、无恐怖陡墙，坐带防风罩的 6 人高速缆车刷道极爽。',
-        connected: ['mouse-run', 'chute', 'great-northern-lower'],
-        path: 'M 1258 214 C 1208 286 1152 362 1068 448', labelPos: { x: 1180, y: 322 }
-      },
-      {
-        id: 'mouse-run', name: 'Mouse Run (Upper & Lower)', rating: 'blue', terrain: 'Park',
-        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 16°/20°', length: '含 M/L 公园',
-        lifts: 'Snowdon Six Express',
-        guide: '上段平缓如绿道，下段稍陡并含 Mouse Run Park (M/L)，非常适合新手进阶蓝道。',
-        connected: ['bunny-buster', 'chute', 'mouse-trap'],
-        path: 'M 1244 216 C 1182 284 1122 358 1058 446', labelPos: { x: 1126, y: 348 }
-      },
-      {
-        id: 'chute', name: 'Chute', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 21°', length: '直爽蓝道',
-        lifts: 'Snowdon Six Express',
-        guide: '紧邻缆车线的直爽蓝道，视野开阔，适合练稳中级平行弯。',
-        connected: ['bunny-buster', 'mouse-run', 'frolic'],
-        path: 'M 1272 218 C 1244 298 1196 376 1082 452', labelPos: { x: 1236, y: 362 }
-      },
-      {
-        id: 'frolic', name: 'Frolic', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 16°', length: '林间蓝道',
-        lifts: 'Snowdon Six Express',
-        guide: '坡度温和的林间蓝道，人比 Bunny Buster 少，雪面保持干净。',
-        connected: ['chute', 'caper'],
-        path: 'M 1280 222 C 1312 296 1298 378 1222 444', labelPos: { x: 1295, y: 325 }
-      },
-      {
-        id: 'mouse-trap', name: 'Mouse Trap', rating: 'black', terrain: 'Groomed',
-        cats: ['black'], peak: 'Snowdon', pitch: 'Max 27°', length: '单黑陡坡',
-        lifts: 'Snowdon Six Express',
-        guide: 'Snowdon 经典单黑陡坡，常起雪包，供参考避让。',
-        connected: ['mouse-run', 'bunny-buster'],
-        path: 'M 1228 220 C 1160 278 1105 348 1048 442', labelPos: { x: 1125, y: 295 }
-      },
-
-      // === KILLINGTON PEAK & NORTH RIDGE ===
-      {
-        id: 'great-northern-upper', name: 'Great Northern - Upper', rating: 'blue', terrain: 'Groomed',
-        cats: ['caution'], caution: true, peak: 'Killington Peak', pitch: 'Max 29°(局部)', length: "4,241' 山顶出发",
-        lifts: 'K-1 Express Gondola',
-        guide: '【⚠️官方已评为蓝道！】早年曾为绿道，现官方标蓝！从最高峰出发，狭窄、人极多、易结冰且与多条黑道穿插，纯新手切勿贸然坐 K-1 上顶！',
-        connected: ['great-northern-lower', 'rime', 'reason'],
-        path: 'M 936 90 C 1022 138 1118 192 1218 278', labelPos: { x: 1095, y: 175 }
-      },
-      {
-        id: 'rime', name: 'Rime', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Killington Peak', pitch: 'Max 23°', length: '高海拔北坡',
-        lifts: 'North Ridge Quad',
-        guide: '山顶北坡高海拔蓝道，雪质极佳（早开晚关），但需经山顶窄道抵达。',
-        connected: ['reason', 'great-northern-upper'],
-        path: 'M 968 108 C 1018 148 1052 195 1060 248', labelPos: { x: 1035, y: 145 }
-      },
-      {
-        id: 'reason', name: 'Reason', rating: 'blue', terrain: 'Park',
-        cats: ['green-to-blue'], peak: 'Killington Peak', pitch: 'Max 18°', length: '含 Reason Park',
-        lifts: 'North Ridge Quad',
-        guide: '相对温和的高海拔蓝道，含 Reason Park，早雪季人气极高。',
-        connected: ['rime', 'great-northern-upper'],
-        path: 'M 956 112 C 998 158 1032 204 1052 250', labelPos: { x: 992, y: 185 }
-      },
-      {
-        id: 'cascade', name: 'Cascade', rating: 'double-black', terrain: 'Groomed',
-        cats: ['black'], peak: 'Killington Peak', pitch: 'Max 29°–36°', length: 'K-1 缆车下方',
-        lifts: 'K-1 Express Gondola / Canyon Quad',
-        guide: 'K-1 缆车正下方著名双黑道，坡陡易冰，新手请绝对远离。',
-        connected: ['great-northern-upper', 'superstar'],
-        path: 'M 942 98 C 978 205 1015 322 1052 444', labelPos: { x: 985, y: 282 }
-      },
-
-      // === SKYE PEAK & SKYESHIP AREA ===
-      {
-        id: 'great-eastern', name: 'Great Eastern (Upper & Lower)', rating: 'green', terrain: 'Groomed',
-        cats: ['green-prog'], peak: 'Skye Peak', pitch: 'Max 24°(局部)', length: '19,000 ft (3.6 mi)',
-        lifts: 'Skye Peak Express / Skyeship Stage I & II',
-        guide: '全场最长绿道（3.6 英里）！从 Skye Peak 一路滑到 Skyeship 谷底，风景绝佳；中下段较平，单板保持速度，路口注意上方来人。',
-        connected: ['home-stretch', 'snowshed-crossover', 'launch-pad'],
-        path: 'M 718 224 C 652 328 612 465 572 605 C 534 712 485 780 448 826', labelPos: { x: 565, y: 525 }
-      },
-      {
-        id: 'northbrook-trail', name: 'Northbrook Trail', rating: 'green', terrain: 'Groomed',
-        cats: ['zero', 'green-prog'], peak: 'Skye Peak', pitch: 'Max 15°', length: '友好连接绿道',
-        lifts: 'Northbrook Quad',
-        guide: '连接 Snowshed 与 Skye Peak 下部的友好绿道，宽敞好滑。',
-        connected: ['snowshed-crossover', 'highlander', 'snowshed-slope'],
-        path: 'M 885 485 C 855 522 825 552 795 575', labelPos: { x: 842, y: 545 }
-      },
-      {
-        id: 'snowshed-crossover', name: 'Snowshed Crossover', rating: 'green', terrain: 'Groomed',
-        cats: ['caution'], caution: true, peak: 'Skye Peak', pitch: '平缓窄道', length: '横向交通道',
-        lifts: 'Skye Peak Express / Snowshed Express',
-        guide: '【⚠️单板/交叉提醒】连接 Skye Peak 回 Snowshed 的交通绿道，较平且横向穿过主道，注意观察上方高速滑雪者。',
-        connected: ['great-eastern', 'northbrook-trail', 'cruise-control'],
-        path: 'M 652 548 C 735 536 808 518 885 488', labelPos: { x: 758, y: 518 }
-      },
-      {
-        id: 'home-stretch', name: 'Home Stretch (Upper & Lower)', rating: 'green', terrain: 'Groomed',
-        cats: ['green-prog'], peak: 'Skye Peak', pitch: 'Max 19°–22°', length: '谷底巡航道',
-        lifts: 'Skyeship Stage I & II',
-        guide: '谷底区域宽阔巡航道（绿/蓝衔接），衔接 Great Eastern 回 Skyeship 基地。',
-        connected: ['great-eastern', 'cruise-control'],
-        path: 'M 558 654 C 512 715 476 772 448 826', labelPos: { x: 506, y: 748 }
-      },
-      {
-        id: 'launch-pad', name: 'Launch Pad', rating: 'blue', terrain: 'Groomed',
-        cats: ['caution'], caution: true, peak: 'Skye Peak', pitch: 'Max 12°', length: '3,478 ft',
-        lifts: 'Skye Peak Express / Superstar Six',
-        guide: '【⚠️官方评级为蓝道】虽然最大坡度仅 12°，但位于 Skye Peak 山顶、狭窄且迎风易结冰，纯新手慎走。',
-        connected: ['great-northern-upper', 'great-eastern', 'cruise-control'],
-        path: 'M 918 98 C 845 142 778 178 708 212', labelPos: { x: 805, y: 158 }
-      },
-      {
-        id: 'cruise-control', name: 'Cruise Control', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Skye Peak', pitch: 'Max 20°', length: '2,750 ft',
-        lifts: "Needle's Eye Express Quad / Skye Peak Express",
-        guide: 'Skye Peak 非常舒畅的宽阔蓝道，朝东北雪质保持好，适合进阶刷大弯。',
-        connected: ['bittersweet', 'snowshed-crossover', 'great-eastern'],
-        path: 'M 686 222 C 648 326 632 436 638 542', labelPos: { x: 642, y: 392 }
-      },
-      {
-        id: 'bittersweet', name: 'Bittersweet', rating: 'blue', terrain: 'Groomed',
-        cats: ['caution', 'black'], caution: true, peak: 'Skye Peak', pitch: 'Max 24°', length: '3,399 ft',
-        lifts: 'Superstar Six',
-        guide: '坡度达 24° 的经典陡蓝/黑道级滑道（含黑道捷径），不建议刚绿转蓝的新手直接挑战；坐全新 Superstar Six 缆车可达。',
-        connected: ['superstar', 'cruise-control', 'northbrook-trail'],
-        path: 'M 708 222 C 758 326 822 418 905 492', labelPos: { x: 792, y: 382 }
-      },
-      {
-        id: 'superstar', name: 'Superstar', rating: 'black', terrain: 'Groomed',
-        cats: ['black'], peak: 'Skye Peak', pitch: 'Max 30°', length: '3,456 ft',
-        lifts: 'Superstar Six',
-        guide: 'Killington 标志性世界杯赛道 & 春季滑雪名道，常有雪包，供避让参考。',
-        connected: ['bittersweet', 'cascade'],
-        path: 'M 720 218 C 805 302 885 382 978 468', labelPos: { x: 878, y: 335 }
-      },
-
-      // === BEAR MOUNTAIN & SUNRISE / SOUTH RIDGE ===
-      {
-        id: 'solitude', name: 'Solitude', rating: 'blue', terrain: 'Groomed',
-        cats: ['caution'], caution: true, peak: 'Bear & Sunrise', pitch: 'Max 13°(均5°)', length: '17,100 ft (3.2 mi)',
-        lifts: 'South Ridge Quad / Bear Mountain Quad',
-        guide: '【⚠️官方评级为蓝道】虽整体如林间绿道般平缓安静、风景极美，但长达 3.2 英里且平路极多，单板极易卡平路，官方标蓝以防体力不足的新手误入！',
-        connected: ['bear-cub', 'sun-dog', 'great-eastern'],
-        path: 'M 902 96 C 735 112 528 165 362 256 C 242 322 182 362 138 396', labelPos: { x: 485, y: 178 }
-      },
-      {
-        id: 'bear-cub', name: 'Bear Cub', rating: 'green', terrain: 'Groomed',
-        cats: ['green-prog'], peak: 'Bear & Sunrise', pitch: 'Max 24°(局部)', length: '10,000 ft (1.9 mi)',
-        lifts: 'Bear Mountain Quad / Sunrise Village Triple',
-        guide: 'Bear Mountain 标志性长绿道，林间穿梭感极强，回 Bear 基地必经（部分弯道稍窄）。',
-        connected: ['solitude', 'sun-dog', 'bear-claw'],
-        path: 'M 408 298 C 312 365 245 438 258 512 C 272 558 308 574 342 578', labelPos: { x: 256, y: 472 }
-      },
-      {
-        id: 'sun-dog', name: 'Sun Dog', rating: 'green', terrain: 'Groomed',
-        cats: ['caution'], caution: true, peak: 'Bear & Sunrise', pitch: '平缓', length: '4,106 ft',
-        lifts: 'Sunrise Village Triple',
-        guide: 'Sunrise 住宅区侧极缓绿道，单板注意速度避免卡平路。',
-        connected: ['solitude', 'bear-cub'],
-        path: 'M 132 402 C 88 455 70 518 78 588', labelPos: { x: 96, y: 498 }
-      },
-      {
-        id: 'bear-claw', name: 'Bear Claw', rating: 'blue', terrain: 'Groomed',
-        cats: ['green-to-blue'], peak: 'Bear & Sunrise', pitch: 'Max 23°', length: '阳光宽蓝道',
-        lifts: 'Bear Mountain Quad',
-        guide: 'Bear 区最受欢迎的阳光宽阔蓝道，但比 Snowdon 蓝道更陡。',
-        connected: ['bear-cub', 'outer-limits'],
-        path: 'M 426 298 C 435 385 415 475 362 568', labelPos: { x: 438, y: 438 }
-      },
-      {
-        id: 'outer-limits', name: 'Outer Limits', rating: 'double-black', terrain: 'Groomed',
-        cats: ['black'], peak: 'Bear & Sunrise', pitch: 'Max 33°', length: '3,094 ft',
-        lifts: 'Bear Mountain Quad',
-        guide: '美东最著名的超陡雪包双黑道，仅供仰望与避让。',
-        connected: ['bear-claw', 'bear-cub'],
-        path: 'M 412 296 C 382 382 364 472 348 566', labelPos: { x: 356, y: 412 }
-      }
-    ];
-
-    const PRESET_ROUTES = [
-      {
-        id: 'r-zero',
-        title: '🟢 零基础半日练手 (Snowshed)',
-        sub: 'Learn-to-Ski Area → Snowshed Slope → Yodeler · 最宽最缓',
-        trailIds: ['learn-to-ski', 'snowshed-slope', 'yodeler'],
-        focus: { x: 1085, y: 585, scale: 2.15 }
-      },
-      {
-        id: 'r-ramshead',
-        title: '🟢 新手进阶刷道 (Ramshead)',
-        sub: 'Easy Street → Caper → Treezy / Lil\' Stash · 刷绿道与初级树林公园',
-        trailIds: ['easy-street', 'caper', 'treezy', 'lil-stash'],
-        focus: { x: 1455, y: 455, scale: 1.72 }
-      },
-      {
-        id: 'r-blue',
-        title: '🔵 最稳绿转蓝路线 (Snowdon + Ramshead)',
-        sub: 'Header → Bunny Buster → Mouse Run → Chute · 坡度均匀稳步进阶',
-        trailIds: ['header', 'bunny-buster', 'mouse-run', 'chute'],
-        focus: { x: 1320, y: 380, scale: 1.45 }
-      },
-      {
-        id: 'r-scenic',
-        title: '🌲 风景长滑打卡 (Skye + Bear)',
-        sub: 'Great Eastern (3.6 mi) → Bear Cub (1.9 mi) · ⚠️ Solitude 现标蓝且平路极多',
-        trailIds: ['great-eastern', 'bear-cub', 'solitude'],
-        focus: { x: 465, y: 470, scale: 1.08 }
-      }
+      { id: 'all', label: '全部' },
+      { id: 'zero', label: '🟢 零基础' },
+      { id: 'green-prog', label: '🟢 新手进阶' },
+      { id: 'green-to-blue', label: '🔵 绿转蓝' },
+      { id: 'caution', label: '⚠️ 避坑提醒' },
+      { id: 'glade-park', label: '🌲 树林/公园' },
+      { id: 'black', label: '◆ 黑道参考' }
     ];
 
     /**************************************************************************
-     * 2. STATE & DOM REFS
+     * 2. RESORT DATASETS (2026–27 OFFICIAL VERIFIED)
+     **************************************************************************/
+    const RESORTS = {
+      pico: {
+        id: 'pico',
+        name: 'Pico Mountain',
+        stats: "⛰️ Pico 26/27 · 落差 1,967' (2,000'–3,967') · 58 雪道 · 7 缆车",
+        terrainSvg: `
+          <!-- Distant Ridge -->
+          <path d="M -200 540 Q 220 350 560 400 T 940 160 T 1440 330 T 1920 500 L 1920 1120 L -200 1120 Z" fill="#1e293b" opacity="0.38" />
+          <!-- Pico Main Massif: Outpost (Left) -> Summit 3,967' (Center) -> Little Pico (Right-Mid) -> Golden/Knomes Knoll/Bonanza (Lower) -->
+          <path d="
+            M -100 780
+            L 110 470
+            Q 210 355 290 322
+            Q 410 340 530 335
+            Q 690 210 840 105
+            Q 885 88 940 115
+            Q 1110 205 1275 268
+            Q 1345 260 1410 305
+            Q 1530 410 1760 660
+            L 1800 1120
+            L -100 1120 Z"
+            fill="url(#mtnFill)" stroke="#475569" stroke-width="1.8" />
+          <!-- Ridge Shading -->
+          <path d="M 290 322 L 425 605 L 530 335 L 390 465 Z" fill="url(#ridgeShade)" />
+          <path d="M 840 105 L 620 495 L 920 530 L 840 105 Z" fill="url(#ridgeShade)" />
+          <path d="M 1275 268 L 1165 615 L 1410 305 Z" fill="url(#ridgeShade)" />
+          <!-- Contour Lines -->
+          <g stroke="#64748b" stroke-width="0.9" fill="none" opacity="0.28" stroke-dasharray="4 5">
+            <path d="M 90 580 Q 460 510 840 505 T 1580 560" />
+            <path d="M 220 430 Q 540 375 845 355 T 1440 420" />
+            <path d="M 540 280 Q 740 210 840 185 T 1240 290" />
+          </g>
+          <!-- Bonanza & Knomes Knoll Beginner Zone Glow -->
+          <ellipse cx="960" cy="700" rx="185" ry="72" fill="#22c55e" opacity="0.11" />
+        `,
+        peaks: [
+          { name: "Outpost Area", x: 290, y: 308 },
+          { name: "Pico Summit 3,967' (⚠️无绿道)", x: 840, y: 88, warn: true },
+          { name: "Little Pico", x: 1295, y: 254 },
+          { name: "Golden Express Top", x: 755, y: 465 },
+          { name: "Knomes Knoll Top", x: 1095, y: 558 }
+        ],
+        bases: [
+          { name: "Pico Base Lodge 2,000'", x: 840, y: 805 },
+          { name: "Bonanza Learning Zone", x: 965, y: 748 }
+        ],
+        quickPeaks: [
+          { label: 'Bonanza 零基础', x: 960, y: 735, scale: 2.1 },
+          { label: 'Knomes Knoll', x: 1120, y: 650, scale: 1.9 },
+          { label: 'Golden 主区', x: 720, y: 590, scale: 1.7 },
+          { label: 'Summit 山顶', x: 840, y: 250, scale: 1.65 },
+          { label: 'Little Pico', x: 1280, y: 440, scale: 1.7 },
+          { label: 'Outpost', x: 320, y: 465, scale: 1.75 }
+        ],
+        lifts: [
+          { name: 'Bonanza Carpet I & II', x1: 930, y1: 775, x2: 990, y2: 718 },
+          { name: 'Knomes Knoll Triple', x1: 915, y1: 790, x2: 1095, y2: 572 },
+          { name: 'Golden Express Quad', x1: 815, y1: 790, x2: 755, y2: 478 },
+          { name: 'Summit Express Quad', x1: 840, y1: 785, x2: 840, y2: 110 },
+          { name: 'Little Pico Triple', x1: 1185, y1: 715, x2: 1295, y2: 272 },
+          { name: 'Outpost Double', x1: 350, y1: 635, x2: 290, y2: 326 }
+        ],
+        trails: [
+          // === 1. BONANZA (Base Learning Zone) ===
+          {
+            id: 'bonanza-learning', name: 'Bonanza Learning Area', rating: 'green', terrain: 'Groomed',
+            cats: ['zero'], pod: 'Bonanza (Base Learning Zone)', lift: 'Bonanza Carpet I & II',
+            width: '极宽', steepness: '极缓', crowd: '适中', snowboard: '极佳',
+            guide: 'Pico 最稳妥的零基础魔毯教学区！与主山高速人流完全隔离，非常适合第一天练习穿板、推坡刹车和梨式转弯。',
+            connected: ['ace-of-clubs', 'triple-slope'],
+            path: 'M 992 718 C 972 738 952 758 932 775', labelPos: { x: 965, y: 745 }
+          },
+
+          // === 2. KNOMES KNOLL (Beginner Pod) ===
+          {
+            id: 'ace-of-clubs', name: 'Ace of Clubs', rating: 'green', terrain: 'Groomed',
+            cats: ['zero'], pod: 'Knomes Knoll', lift: 'Knomes Knoll Triple',
+            width: '宽阔', steepness: '平缓', crowd: '少', snowboard: '极佳',
+            guide: '离开魔毯后的第一条缆车绿道！坡度非常友好均匀，人少不拥挤，是新手建立信心的绝佳选择。',
+            connected: ['bonanza-learning', 'triple-slope', 'the-draw'],
+            path: 'M 1098 576 C 1138 632 1110 708 945 782', labelPos: { x: 1110, y: 690 }
+          },
+          {
+            id: 'triple-slope', name: 'Triple Slope', rating: 'green', terrain: 'Groomed',
+            cats: ['zero', 'green-prog'], pod: 'Knomes Knoll', lift: 'Knomes Knoll Triple',
+            width: '宽阔', steepness: '缓中带顺', crowd: '少', snowboard: '极佳',
+            guide: 'Knomes Knoll 练 S 弯好道！坡度略比 Ace of Clubs 顺畅，视野极佳，适合反复巩固换刃节奏。',
+            connected: ['ace-of-clubs', 'sundowner', 'lower-pike'],
+            path: 'M 1085 578 C 1068 648 1022 718 925 784', labelPos: { x: 1038, y: 668 }
+          },
+          {
+            id: 'the-draw', name: 'The Draw', rating: 'green', terrain: 'Groomed',
+            cats: ['zero'], pod: 'Knomes Knoll', lift: 'Knomes Knoll Triple',
+            width: '中等', steepness: '平缓', crowd: '很少', snowboard: '良好',
+            guide: '安静的林间新手绿道，绕行在 Knomes Knoll 外侧，风景舒适。',
+            connected: ['ace-of-clubs', 'home-run'],
+            path: 'M 1108 578 C 1175 630 1168 712 978 785', labelPos: { x: 1168, y: 665 }
+          },
+          {
+            id: 'sundowner', name: 'Sundowner', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog', 'green-to-blue'], pod: 'Knomes Knoll', lift: 'Knomes Knoll Triple',
+            width: '宽阔', steepness: '温和过渡', crowd: '少', snowboard: '极佳',
+            guide: '绿/蓝温和过渡道，带有轻微起伏感，滑熟 Triple Slope 后可以在这里体验更流畅的速度感。',
+            connected: ['triple-slope', 'lift-line', 'expressway'],
+            path: 'M 1072 580 C 1028 642 978 712 908 784', labelPos: { x: 992, y: 642 }
+          },
+          {
+            id: 'lift-line', name: 'Lift Line', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Knomes Knoll', lift: 'Knomes Knoll Triple',
+            width: '中等', steepness: '中级温和', crowd: '少', snowboard: '良好',
+            guide: '位于 Knomes Knoll 缆车正下方的温和蓝道，长度短、坡度直观，适合新手第一次尝试蓝道。',
+            connected: ['sundowner', 'expressway'],
+            path: 'M 1090 578 C 1042 648 985 718 918 786', labelPos: { x: 1030, y: 612 }
+          },
+
+          // === 3. GOLDEN (Lower Mountain Main Pod) ===
+          {
+            id: 'gold-rush', name: 'Gold Rush (Upper & Lower)', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '宽阔', steepness: '流畅缓坡', crowd: '适中', snowboard: '极佳',
+            guide: 'Pico 最佳长距离新手进阶绿道！从 Golden 缆车顶一路蜿蜒而下，弯道设计极舒服，新手刷道必选。',
+            connected: ['prospector', 'lower-pike', 'expressway'],
+            path: 'M 745 480 C 618 525 568 618 635 702 C 695 758 765 782 812 792', labelPos: { x: 605, y: 635 }
+          },
+          {
+            id: 'prospector', name: 'Prospector', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '中等偏宽', steepness: '平缓', crowd: '少', snowboard: '良好',
+            guide: '与 Gold Rush 呼应的新手进阶绿道，人流比主道少，适合练习连续长半径转弯。',
+            connected: ['gold-rush', 'fools-gold', 'lower-pike'],
+            path: 'M 738 485 C 655 548 632 632 688 712 C 730 755 775 778 814 792', labelPos: { x: 658, y: 605 }
+          },
+          {
+            id: 'lower-pike', name: 'Lower Pike', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '宽阔', steepness: '平缓顺畅', crowd: '较多', snowboard: '极佳',
+            guide: '从山腰回山脚 Base Lodge 的主干绿道，宽敞平坦，但下午返程时人较多，注意控制速度。',
+            connected: ['mid-pike', 'gold-rush', 'expressway'],
+            path: 'M 762 486 C 778 592 796 692 828 788', labelPos: { x: 782, y: 678 }
+          },
+          {
+            id: 'expressway', name: 'Expressway', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '宽阔', steepness: '均匀中级', crowd: '适中', snowboard: '极佳',
+            guide: 'Pico 极佳“绿转蓝”过渡道！坡度非常规整，没有突然的陡坎，滑稳 Gold Rush 后直接来挑战这条。',
+            connected: ['gold-rush', 'fools-gold', 'lower-pike'],
+            path: 'M 754 484 C 728 585 748 688 818 790', labelPos: { x: 735, y: 625 }
+          },
+          {
+            id: 'fools-gold', name: 'Fools Gold', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '宽阔', steepness: '平顺蓝道', crowd: '少', snowboard: '极佳',
+            guide: '宽阔平顺的经典蓝道，压雪质量高，非常适合练习中级平行弯与走刃。',
+            connected: ['expressway', 'panhandler', 'prospector'],
+            path: 'M 744 486 C 688 565 692 662 798 788', labelPos: { x: 696, y: 560 }
+          },
+          {
+            id: 'panhandler', name: 'Panhandler', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '中等', steepness: '中级', crowd: '少', snowboard: '良好',
+            guide: 'Golden 区域外侧蓝道，可衔接 Outpost 区域，地形变化比 Fools Gold 更丰富。',
+            connected: ['fools-gold', 'outpost-run'],
+            path: 'M 730 482 C 585 512 520 582 552 678 C 605 742 715 776 808 792', labelPos: { x: 542, y: 582 }
+          },
+          {
+            id: 'swinger', name: 'Swinger', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Golden', lift: 'Golden Express Quad',
+            width: '中等', steepness: '中级起伏', crowd: '少', snowboard: '良好',
+            guide: '弯道有趣的中级蓝道，适合进阶滑雪者找节奏。',
+            connected: ['lower-pike', 'mid-pike'],
+            path: 'M 776 485 C 832 565 865 670 842 785', labelPos: { x: 862, y: 615 }
+          },
+
+          // === 4. SUMMIT (3,967' Peak — NO GREEN TRAILS!) ===
+          {
+            id: 'forty-niner', name: 'Forty-Niner', rating: 'blue', terrain: 'Groomed',
+            cats: ['caution', 'green-to-blue'], caution: true, pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '较窄', steepness: '中级偏陡', crowd: '较多', snowboard: '注意冰面',
+            guide: '【⚠️核心避坑提醒】Pico 山顶没有任何绿道！Forty-Niner 是山顶唯一蓝道，高海拔风大、极易结冰且人流集中；纯新手切勿盲目坐 Summit 缆车上顶！中级雪友可通过此道切入中段极佳蓝道 Mid Pike。',
+            connected: ['mid-pike', 'lower-sunset-71', 'birch-glades'],
+            path: 'M 832 115 C 675 162 568 258 632 365 C 675 418 725 452 752 475', labelPos: { x: 635, y: 245 }
+          },
+          {
+            id: 'mid-pike', name: 'Mid Pike', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '宽阔', steepness: '爽快蓝道', crowd: '适中', snowboard: '极佳',
+            guide: 'Pico 口碑极佳的招牌蓝道！宽阔笔直、落差爽快，是山顶下来后最舒服的主干蓝道。',
+            connected: ['forty-niner', 'lower-pike', 'upper-pike'],
+            path: 'M 792 275 C 782 348 772 415 762 478', labelPos: { x: 775, y: 385 }
+          },
+          {
+            id: 'lower-sunset-71', name: 'Lower Sunset 71', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '宽阔', steepness: '经典蓝道', crowd: '少', snowboard: '极佳',
+            guide: '老牌经典宽阔蓝道，雪质保持出色，衔接 Forty-Niner 滑下来非常畅快。',
+            connected: ['forty-niner', 'sunset-schuss', 'birch-glades'],
+            path: 'M 652 290 C 668 365 705 425 745 478', labelPos: { x: 688, y: 365 }
+          },
+          {
+            id: 'sunset-schuss', name: 'Sunset Schuss', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '中等', steepness: '中级偏快', crowd: '少', snowboard: '良好',
+            guide: '节奏偏快的经典蓝道，适合中级进阶放速度。',
+            connected: ['lower-sunset-71', 'forty-niner'],
+            path: 'M 622 265 C 588 345 628 425 725 478', labelPos: { x: 598, y: 380 }
+          },
+          {
+            id: 'birch-glades', name: 'Birch Glades', rating: 'blue', terrain: 'Glade',
+            cats: ['glade-park', 'green-to-blue'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '树距友好', steepness: '中级树林', crowd: '少', snowboard: '良好',
+            guide: '极佳中级新手树林！白桦林树距开阔、坡度合理，是 Pico 最受欢迎的树林启蒙道之一（粉雪天必打卡）。',
+            connected: ['forty-niner', 'lower-sunset-71', 'sunset-woods'],
+            path: 'M 695 235 C 715 312 728 385 748 452', labelPos: { x: 722, y: 318 }
+          },
+          {
+            id: 'upper-pike', name: 'Upper Pike', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '宽阔', steepness: '单黑陡坡', crowd: '少', snowboard: '需控速',
+            guide: '山顶直下的经典单黑陡坡，视野开阔但坡度较陡，新手请走 Forty-Niner 绕行。',
+            connected: ['mid-pike', 'ka-trail'],
+            path: 'M 835 118 C 818 172 802 225 792 275', labelPos: { x: 805, y: 198 }
+          },
+          {
+            id: 'ka-trail', name: 'Upper / Mid / Lower K.A.', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '宽阔', steepness: '经典单黑', crowd: '少', snowboard: '进阶',
+            guide: 'Pico 标志性长距离单黑道，全线起伏过瘾，适合高级滑雪者。',
+            connected: ['upper-pike', 'upper-giant-killer', 'lower-pike'],
+            path: 'M 852 118 C 892 238 905 365 882 495 C 868 585 852 678 838 780', labelPos: { x: 902, y: 350 }
+          },
+          {
+            id: 'upper-giant-killer', name: 'Upper Giant Killer', rating: 'double-black', terrain: 'Groomed',
+            cats: ['black', 'caution'], caution: true, pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '中等', steepness: '极陡易冰', crowd: '很少', snowboard: '高难',
+            guide: '【⚠️双黑高危】Pico 最陡、最容易结冰的双黑道之一，常有大雪包，仅供高手挑战。',
+            connected: ['lower-giant-killer', 'ka-trail'],
+            path: 'M 868 122 C 942 208 978 292 988 372', labelPos: { x: 968, y: 225 }
+          },
+          {
+            id: 'lower-giant-killer', name: 'Lower Giant Killer', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '中等', steepness: '单黑陡坡', crowd: '很少', snowboard: '进阶',
+            guide: '衔接 Upper Giant Killer 的单黑下段，坡度依然硬核。',
+            connected: ['upper-giant-killer', 'swinger'],
+            path: 'M 988 372 C 985 455 955 542 885 635', labelPos: { x: 978, y: 465 }
+          },
+          {
+            id: 'sunset-woods', name: 'Sunset Woods', rating: 'black', terrain: 'Glade',
+            cats: ['glade-park', 'black'], pod: 'Summit (3,967\')', lift: 'Summit Express Quad',
+            width: '树林较密', steepness: '单黑树林', crowd: '很少', snowboard: '进阶',
+            guide: '高阶单黑树林，树木较密且落差大，建议高手结伴进入。',
+            connected: ['birch-glades', 'forty-niner'],
+            path: 'M 755 155 C 742 225 742 292 752 355', labelPos: { x: 752, y: 255 }
+          },
+
+          // === 5. LITTLE PICO ===
+          {
+            id: 'home-run', name: 'Home Run (Upper & Lower)', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Little Pico', lift: 'Little Pico Triple',
+            width: '中等', steepness: '绕行蓝道', crowd: '少', snowboard: '良好',
+            guide: 'Little Pico 区域唯一蓝道！绕行山脊外侧而下，可轻松衔接回 Knomes Knoll 与山脚。',
+            connected: ['the-draw', 'exhibition'],
+            path: 'M 1305 275 C 1415 352 1425 495 1295 622 C 1235 678 1198 702 1185 715', labelPos: { x: 1415, y: 455 }
+          },
+          {
+            id: 'exhibition', name: 'Exhibition', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Little Pico', lift: 'Little Pico Triple',
+            width: '宽阔', steepness: '经典单黑', crowd: '少', snowboard: '进阶',
+            guide: 'Little Pico 缆车旁宽阔单黑道，坡度干脆利落。',
+            connected: ['home-run', 'b-slope'],
+            path: 'M 1292 278 C 1272 415 1238 562 1188 712', labelPos: { x: 1265, y: 485 }
+          },
+          {
+            id: 'b-slope', name: 'B Slope', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Little Pico', lift: 'Little Pico Triple',
+            width: '宽阔', steepness: '单黑陡坡', crowd: '少', snowboard: '进阶',
+            guide: '传统美东竞赛级宽阔单黑道。',
+            connected: ['exhibition', 'c-slope'],
+            path: 'M 1278 278 C 1228 405 1192 535 1168 688', labelPos: { x: 1212, y: 435 }
+          },
+          {
+            id: 'c-slope', name: 'C Slope', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Little Pico', lift: 'Little Pico Triple',
+            width: '中等', steepness: '单黑', crowd: '少', snowboard: '进阶',
+            guide: '紧邻 B Slope 的经典单黑道。',
+            connected: ['b-slope', 'a-slope'],
+            path: 'M 1265 282 C 1195 398 1152 522 1138 665', labelPos: { x: 1168, y: 480 }
+          },
+          {
+            id: 'a-slope', name: 'A Slope', rating: 'double-black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Little Pico', lift: 'Little Pico Triple',
+            width: '中等', steepness: '极陡双黑', crowd: '很少', snowboard: '高难',
+            guide: 'Little Pico 最陡双黑道，常起雪包，供高级玩家参考。',
+            connected: ['c-slope', 'exhibition'],
+            path: 'M 1300 282 C 1335 405 1305 538 1205 705', labelPos: { x: 1322, y: 525 }
+          },
+
+          // === 6. OUTPOST ===
+          {
+            id: 'outpost-run', name: 'Outpost Run', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Outpost', lift: 'Outpost Double',
+            width: '中等', steepness: '清静蓝道', crowd: '极少', snowboard: '良好',
+            guide: 'Outpost 区域最清静的蓝道，几乎不用排队，适合想远离人群安静滑行的中级雪友。',
+            connected: ['panhandler', 'bronco'],
+            path: 'M 282 330 C 208 425 225 535 342 632', labelPos: { x: 222, y: 485 }
+          },
+          {
+            id: 'bronco', name: 'Bronco', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Outpost', lift: 'Outpost Double',
+            width: '中等', steepness: '单黑', crowd: '极少', snowboard: '进阶',
+            guide: 'Outpost 经典单黑道，天然雪质保存极佳。',
+            connected: ['outpost-run', 'wrangler'],
+            path: 'M 294 332 C 282 435 305 535 348 632', labelPos: { x: 295, y: 452 }
+          },
+          {
+            id: 'wrangler', name: 'Wrangler', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Outpost', lift: 'Outpost Double',
+            width: '中等', steepness: '单黑', crowd: '极少', snowboard: '进阶',
+            guide: '蜿蜒的林间单黑道，人迹罕至。',
+            connected: ['bronco', 'sidewinder'],
+            path: 'M 308 335 C 345 432 365 532 356 632', labelPos: { x: 356, y: 488 }
+          },
+          {
+            id: 'sidewinder', name: 'Sidewinder', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Outpost', lift: 'Outpost Double',
+            width: '较窄', steepness: '单黑', crowd: '极少', snowboard: '进阶',
+            guide: '老派新英格兰窄弯单黑道。',
+            connected: ['wrangler', 'doozie'],
+            path: 'M 320 338 C 392 425 415 525 365 632', labelPos: { x: 405, y: 442 }
+          },
+          {
+            id: 'doozie', name: 'Doozie', rating: 'black', terrain: 'Glade',
+            cats: ['glade-park', 'black'], pod: 'Outpost', lift: 'Outpost Double',
+            width: '林间自然道', steepness: '单黑树林', crowd: '极少', snowboard: '进阶',
+            guide: 'Outpost 隐藏单黑树林，下雪天粉雪留存极久。',
+            connected: ['sidewinder', 'outpost-run'],
+            path: 'M 272 335 C 165 425 178 538 335 634', labelPos: { x: 175, y: 538 }
+          }
+        ],
+        routes: [
+          {
+            id: 'p-zero',
+            title: '🟢 零基础稳妥练手 (Bonanza + Knomes Knoll)',
+            sub: 'Bonanza 魔毯 → Knomes Knoll Triple：Ace of Clubs / Triple Slope',
+            trailIds: ['bonanza-learning', 'ace-of-clubs', 'triple-slope'],
+            focus: { x: 1030, y: 695, scale: 1.95 }
+          },
+          {
+            id: 'p-prog',
+            title: '🟢 新手进阶刷道 (Golden Express)',
+            sub: 'Golden Express Quad：Gold Rush → Prospector → 尝试 Expressway 绿转蓝',
+            trailIds: ['gold-rush', 'prospector', 'expressway'],
+            focus: { x: 690, y: 620, scale: 1.72 }
+          },
+          {
+            id: 'p-summit',
+            title: '🔵 山顶风景与树林进阶 (Summit)',
+            sub: 'Summit Express → Forty-Niner (⚠️注意冰面) → Mid Pike 或 Birch Glades',
+            trailIds: ['forty-niner', 'mid-pike', 'birch-glades'],
+            focus: { x: 720, y: 310, scale: 1.65 }
+          }
+        ]
+      },
+
+      killington: {
+        id: 'killington',
+        name: 'Killington Resort',
+        stats: "🏔️ Killington 26/27 · 6 座山峰 · 最高 4,241' · 含全新 Superstar Six",
+        terrainSvg: `
+          <!-- Distant Alpine Silhouette -->
+          <path d="M -260 520 Q 120 350 380 410 T 910 170 T 1420 270 T 1950 470 L 1950 1150 L -260 1150 Z" fill="#1e293b" opacity="0.38" />
+          <!-- Killington 6-Peak Main Massif -->
+          <path d="
+            M -120 760
+            L 48 520
+            Q 92 412 132 394
+            Q 195 408 265 436
+            Q 345 335 415 288
+            Q 480 302 552 314
+            Q 625 245 695 212
+            Q 775 182 835 142
+            Q 895 92 935 84
+            Q 995 102 1082 168
+            Q 1175 218 1265 204
+            Q 1355 220 1422 262
+            Q 1480 242 1532 234
+            Q 1615 300 1765 550
+            L 1800 1120
+            L -120 1120 Z"
+            fill="url(#mtnFill)" stroke="#475569" stroke-width="1.8" />
+          <!-- Ridge Shading -->
+          <path d="M 132 394 L 215 615 L 330 580 L 415 288 L 300 455 Z" fill="url(#ridgeShade)" />
+          <path d="M 415 288 L 510 560 L 695 212 L 580 415 Z" fill="url(#ridgeShade)" />
+          <path d="M 695 212 L 825 520 L 935 84 L 850 340 Z" fill="url(#ridgeShade)" />
+          <path d="M 935 84 L 1095 455 L 1265 204 L 1125 335 Z" fill="url(#ridgeShade)" />
+          <path d="M 1265 204 L 1360 565 L 1532 234 L 1418 415 Z" fill="url(#ridgeShade)" />
+          <!-- Contour Lines -->
+          <g stroke="#64748b" stroke-width="0.9" fill="none" opacity="0.28" stroke-dasharray="4 5">
+            <path d="M 65 555 Q 340 485 595 495 T 1090 455 T 1610 505" />
+            <path d="M 170 440 Q 470 375 755 352 T 1290 332 T 1615 392" />
+            <path d="M 425 322 Q 705 265 935 202 T 1425 282" />
+          </g>
+          <!-- Snowshed Beginner Zone Glow -->
+          <path d="M 965 492 L 1235 638 L 1152 695 L 902 548 Z" fill="#22c55e" opacity="0.11" />
+        `,
+        peaks: [
+          { name: "Sunrise 2,456'", x: 132, y: 382 },
+          { name: "Bear Mtn 3,262'", x: 415, y: 274 },
+          { name: "Skye Peak 3,800'", x: 695, y: 198 },
+          { name: "Killington Peak 4,241'", x: 935, y: 70 },
+          { name: "Snowdon 3,592'", x: 1265, y: 190 },
+          { name: "Ramshead 3,610'", x: 1532, y: 220 }
+        ],
+        bases: [
+          { name: "Skyeship Base 1,160'", x: 445, y: 838 },
+          { name: "Bear Base", x: 345, y: 582 },
+          { name: "K-1 Lodge 2,500'", x: 1055, y: 462 },
+          { name: "Snowshed 2,200'", x: 1185, y: 682 },
+          { name: "Ramshead 2,200'", x: 1352, y: 652 }
+        ],
+        quickPeaks: [
+          { label: 'Snowshed', x: 1085, y: 585, scale: 2.0 },
+          { label: 'Ramshead', x: 1455, y: 445, scale: 1.75 },
+          { label: 'Snowdon', x: 1185, y: 345, scale: 1.85 },
+          { label: 'Skye Peak', x: 705, y: 440, scale: 1.55 },
+          { label: 'Bear Mtn', x: 355, y: 430, scale: 1.65 },
+          { label: 'K-1 Peak', x: 965, y: 235, scale: 1.8 }
+        ],
+        lifts: [
+          { name: 'Bear Mountain Quad', x1: 345, y1: 568, x2: 415, y2: 294 },
+          { name: 'Skye Peak Express Quad', x1: 368, y1: 568, x2: 685, y2: 218 },
+          { name: 'Skyeship Gondola Stage I', x1: 445, y1: 822, x2: 595, y2: 625 },
+          { name: 'Skyeship Gondola Stage II', x1: 595, y1: 625, x2: 695, y2: 218 },
+          { name: 'Superstar Six', x1: 1032, y1: 455, x2: 722, y2: 218 },
+          { name: 'K-1 Express Gondola', x1: 1055, y1: 448, x2: 935, y2: 88 },
+          { name: 'Snowdon Six Express', x1: 1072, y1: 448, x2: 1260, y2: 210 },
+          { name: 'Snowshed Express Quad', x1: 1182, y1: 668, x2: 955, y2: 510 },
+          { name: 'Ramshead Express Quad', x1: 1352, y1: 638, x2: 1528, y2: 244 }
+        ],
+        trails: [
+          // === SNOWSHED ===
+          {
+            id: 'k-snowshed-slope', name: 'Snowshed Slope', rating: 'green', terrain: 'Groomed',
+            cats: ['zero'], pod: 'Snowshed', lift: 'Snowshed Express Quad',
+            width: '极宽', steepness: '平缓 (Max 14°)', crowd: '较多', snowboard: '极佳',
+            guide: 'Killington 最宽、最稳妥的零基础绿道，朝北雪质保持好，适合反复练稳刹车与基础转弯。',
+            connected: ['k-yodeler', 'k-snowshed-crossover', 'k-easy-street'],
+            path: 'M 955 512 C 1028 558 1102 608 1178 662', labelPos: { x: 1058, y: 586 }
+          },
+          {
+            id: 'k-yodeler', name: 'Yodeler', rating: 'green', terrain: 'Groomed',
+            cats: ['zero'], pod: 'Snowshed', lift: 'Snowshed Express Quad',
+            width: '宽阔', steepness: '缓坡 (Max 16°)', crowd: '适中', snowboard: '极佳',
+            guide: '紧邻 Snowshed Slope 侧边，人流更少，略带一点坡度变化，适合脱离人堆练换刃。',
+            connected: ['k-snowshed-slope', 'k-great-northern-lower'],
+            path: 'M 978 498 C 1055 540 1128 592 1196 650', labelPos: { x: 1105, y: 552 }
+          },
+          {
+            id: 'k-snowshed-crossover', name: 'Snowshed Crossover', rating: 'green', terrain: 'Groomed',
+            cats: ['caution'], caution: true, pod: 'Snowshed / Skye', lift: 'Skye Peak Express / Snowshed Express',
+            width: '较窄', steepness: '极平', crowd: '适中', snowboard: '易卡平路',
+            guide: '【⚠️平路提醒】连接 Skye Peak 回 Snowshed 的横向交通绿道，极平且穿过主道，单板务必保持速度并观察上方来人。',
+            connected: ['k-snowshed-slope', 'k-great-eastern', 'k-cruise-control'],
+            path: 'M 652 548 C 735 536 808 518 935 505', labelPos: { x: 778, y: 525 }
+          },
+
+          // === RAMSHEAD ===
+          {
+            id: 'k-easy-street', name: 'Easy Street', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '宽阔', steepness: '流畅绿道 (Max 17°)', crowd: '较多', snowboard: '极佳',
+            guide: 'Ramshead 招牌长绿道（1.3 英里）！宽阔视野好，新手进阶刷道首选，路口注意观察上方交叉蓝道来人。',
+            connected: ['k-caper', 'k-treezy', 'k-header'],
+            path: 'M 1530 245 C 1605 330 1582 455 1502 542 C 1448 595 1395 624 1356 640', labelPos: { x: 1558, y: 442 }
+          },
+          {
+            id: 'k-caper', name: 'Caper', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '中等偏宽', steepness: '柔和 (Max 16°)', crowd: '适中', snowboard: '良好',
+            guide: '从 Ramshead 顶绕行至 Snowdon/K-1 方向的优美长绿道，弯道柔和，新手跨峰必滑。',
+            connected: ['k-easy-street', 'k-great-northern-lower', 'k-bunny-buster'],
+            path: 'M 1515 248 C 1432 292 1368 352 1345 452 C 1330 525 1335 588 1348 636', labelPos: { x: 1365, y: 365 }
+          },
+          {
+            id: 'k-treezy', name: 'Treezy', rating: 'green', terrain: 'Glade',
+            cats: ['glade-park', 'green-prog'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '树距宽松', steepness: '平缓树林', crowd: '少', snowboard: '极佳',
+            guide: '官方绿道级新手树林！树距宽、坡度缓，是美东罕见的真正适合新手启蒙的树林道。',
+            connected: ['k-easy-street', 'k-squeeze-play', 'k-lil-stash'],
+            path: 'M 1525 415 C 1495 475 1460 530 1412 582', labelPos: { x: 1498, y: 508 }
+          },
+          {
+            id: 'k-lil-stash', name: "Lil' Stash", rating: 'green', terrain: 'Park',
+            cats: ['glade-park', 'zero'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '中等', steepness: '极缓 (Max 11°)', crowd: '适中', snowboard: '极佳',
+            guide: '官方绿道级自然木质地形公园 (XS/S/M)，道具友好，新手也能安全体验公园乐趣。',
+            connected: ['k-treezy', 'k-easy-street', 'k-timberline'],
+            path: 'M 1430 545 C 1412 572 1392 598 1372 622', labelPos: { x: 1415, y: 586 }
+          },
+          {
+            id: 'k-header', name: 'Header', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '宽阔', steepness: '温和蓝道 (Max 19°)', crowd: '适中', snowboard: '极佳',
+            guide: '【官方标蓝】Ramshead 直下宽阔主道，非常适合在 Ramshead 完成绿转蓝过渡。',
+            connected: ['k-easy-street', 'k-timberline', 'k-bunny-buster'],
+            path: 'M 1524 252 C 1538 350 1502 452 1445 530 C 1405 582 1375 612 1355 636', labelPos: { x: 1488, y: 405 }
+          },
+          {
+            id: 'k-squeeze-play', name: 'Squeeze Play', rating: 'blue', terrain: 'Glade',
+            cats: ['glade-park', 'green-to-blue'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '树距友好', steepness: '中级树林 (Max 18°)', crowd: '适中', snowboard: '良好',
+            guide: '【官方标蓝树林】极受欢迎的进阶新手树林，比 Treezy 更长更陡，建议滑稳绿道后再进。',
+            connected: ['k-treezy', 'k-timberline', 'k-caper'],
+            path: 'M 1455 328 C 1425 385 1398 442 1378 505 C 1362 555 1355 602 1352 634', labelPos: { x: 1405, y: 455 }
+          },
+          {
+            id: 'k-timberline', name: 'Timberline', rating: 'blue', terrain: 'Park',
+            cats: ['glade-park', 'green-to-blue'], pod: 'Ramshead', lift: 'Ramshead Express Quad',
+            width: '宽阔', steepness: '中级 (Max 21°)', crowd: '适中', snowboard: '极佳',
+            guide: '【官方标蓝】含 Timberline Park (S/M/L)，坡度略陡于 Header，适合练中级弯或进公园。',
+            connected: ['k-header', 'k-squeeze-play', 'k-lil-stash'],
+            path: 'M 1508 256 C 1475 348 1442 442 1405 522 C 1380 572 1362 608 1352 634', labelPos: { x: 1445, y: 342 }
+          },
+
+          // === SNOWDON ===
+          {
+            id: 'k-great-northern-lower', name: 'Great Northern - Lower', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Snowdon', lift: 'Snowdon Six Express',
+            width: '宽窄交替', steepness: '流畅绿道', crowd: '较多', snowboard: '良好',
+            guide: '【仅下半段为绿道】从 Snowdon 中下段回 K-1/Snowshed 的主干绿道，人流较集中。',
+            connected: ['k-great-northern-upper', 'k-bunny-buster', 'k-caper'],
+            path: 'M 1218 278 C 1228 345 1172 405 1072 454', labelPos: { x: 1178, y: 406 }
+          },
+          {
+            id: 'k-bunny-buster', name: 'Bunny Buster', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Snowdon', lift: 'Snowdon Six Express',
+            width: '宽阔', steepness: '极均匀 (Max 18°)', crowd: '较多', snowboard: '极佳',
+            guide: '公认 Killington 最佳“绿转蓝”过渡道！坡度均匀无陡墙，坐带防风罩的 6 人高速缆车刷道极爽。',
+            connected: ['k-chute', 'k-mouse-run', 'k-great-northern-lower'],
+            path: 'M 1258 214 C 1208 286 1152 362 1068 448', labelPos: { x: 1180, y: 322 }
+          },
+          {
+            id: 'k-chute', name: 'Chute', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Snowdon', lift: 'Snowdon Six Express',
+            width: '宽阔', steepness: '直爽蓝道 (Max 21°)', crowd: '适中', snowboard: '极佳',
+            guide: '紧邻缆车线的直爽蓝道，视野开阔，适合巩固中级平行弯。',
+            connected: ['k-bunny-buster', 'k-mouse-run'],
+            path: 'M 1272 218 C 1244 298 1196 376 1082 452', labelPos: { x: 1236, y: 362 }
+          },
+          {
+            id: 'k-mouse-run', name: 'Mouse Run', rating: 'blue', terrain: 'Park',
+            cats: ['green-to-blue', 'glade-park'], pod: 'Snowdon', lift: 'Snowdon Six Express',
+            width: '中等偏宽', steepness: '上缓下中', crowd: '适中', snowboard: '极佳',
+            guide: '上段平缓如绿道，下段稍陡并含 Mouse Run Park (M/L)，非常适合新手进阶蓝道。',
+            connected: ['k-bunny-buster', 'k-chute'],
+            path: 'M 1244 216 C 1182 284 1122 358 1058 446', labelPos: { x: 1126, y: 348 }
+          },
+
+          // === KILLINGTON PEAK ===
+          {
+            id: 'k-great-northern-upper', name: 'Great Northern - Upper', rating: 'blue', terrain: 'Groomed',
+            cats: ['caution'], caution: true, pod: 'Killington Peak (4,241\')', lift: 'K-1 Express Gondola',
+            width: '狭窄', steepness: '中级偏陡', crowd: '极多', snowboard: '注意窄道结冰',
+            guide: '【⚠️官方已标蓝·核心避坑】从最高峰出发，窄道、人极多、易结冰且与多条黑道高速交汇，纯新手切勿贸然坐 K-1 上顶！',
+            connected: ['k-great-northern-lower', 'k-cascade'],
+            path: 'M 936 90 C 1022 138 1118 192 1218 278', labelPos: { x: 1095, y: 175 }
+          },
+          {
+            id: 'k-superstar', name: 'Superstar', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Killington / Skye', lift: 'Superstar Six',
+            width: '宽阔', steepness: '单黑陡坡 (Max 30°)', crowd: '适中', snowboard: '进阶',
+            guide: 'Killington 标志性世界杯赛道 & 春季名道，由全新 Superstar Six 缆车直达，常有雪包。',
+            connected: ['k-bittersweet', 'k-cascade'],
+            path: 'M 720 218 C 805 302 885 382 978 468', labelPos: { x: 878, y: 335 }
+          },
+          {
+            id: 'k-cascade', name: 'Cascade', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Killington Peak', lift: 'K-1 Express Gondola',
+            width: '宽阔', steepness: '陡峭单黑', crowd: '少', snowboard: '高难',
+            guide: 'K-1 缆车正下方著名陡坡黑道，易结冰，新手请远离。',
+            connected: ['k-great-northern-upper', 'k-superstar'],
+            path: 'M 942 98 C 978 205 1015 322 1052 444', labelPos: { x: 985, y: 282 }
+          },
+
+          // === SKYE PEAK ===
+          {
+            id: 'k-great-eastern', name: 'Great Eastern', rating: 'green', terrain: 'Groomed',
+            cats: ['green-prog'], pod: 'Skye Peak', lift: 'Skye Peak Express / Skyeship Gondola',
+            width: '宽窄交替', steepness: '长距离缓坡', crowd: '适中', snowboard: '下段较平',
+            guide: '全场最长风景绿道（3.6 英里）！一路滑到 Skyeship 谷底，风景绝佳；中下段较平，单板注意保持速度。',
+            connected: ['k-snowshed-crossover', 'k-launch-pad', 'k-cruise-control'],
+            path: 'M 718 224 C 652 328 612 465 572 605 C 534 712 485 780 448 826', labelPos: { x: 565, y: 525 }
+          },
+          {
+            id: 'k-cruise-control', name: 'Cruise Control', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Skye Peak', lift: 'Skye Peak Express',
+            width: '宽阔', steepness: '爽快蓝道 (Max 20°)', crowd: '适中', snowboard: '极佳',
+            guide: 'Skye Peak 非常舒畅的宽阔蓝道，朝东北雪质保持好，适合进阶刷大弯。',
+            connected: ['k-bittersweet', 'k-snowshed-crossover', 'k-great-eastern'],
+            path: 'M 686 222 C 648 326 632 436 638 542', labelPos: { x: 642, y: 392 }
+          },
+          {
+            id: 'k-bittersweet', name: 'Bittersweet', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue', 'black'], pod: 'Skye Peak', lift: 'Superstar Six',
+            width: '宽阔', steepness: '偏陡蓝道 (Max 24°)', crowd: '适中', snowboard: '良好',
+            guide: '坡度偏陡的经典蓝道，不建议刚绿转蓝的新手直接挑战；坐全新 Superstar Six 缆车可达。',
+            connected: ['k-superstar', 'k-cruise-control'],
+            path: 'M 708 222 C 758 326 822 418 905 492', labelPos: { x: 792, y: 382 }
+          },
+          {
+            id: 'k-launch-pad', name: 'Launch Pad', rating: 'blue', terrain: 'Groomed',
+            cats: ['caution'], caution: true, pod: 'Skye Peak', lift: 'Skye Peak Express / Superstar Six',
+            width: '较窄', steepness: '迎风易冰', crowd: '适中', snowboard: '注意冰面',
+            guide: '【⚠️官方标蓝·风大易结冰】位于山顶连接处，狭窄且迎风极易结冰，纯新手慎走。',
+            connected: ['k-great-northern-upper', 'k-great-eastern', 'k-cruise-control'],
+            path: 'M 918 98 C 845 142 778 178 708 212', labelPos: { x: 805, y: 158 }
+          },
+
+          // === BEAR MOUNTAIN / SUNRISE ===
+          {
+            id: 'k-solitude', name: 'Solitude', rating: 'blue', terrain: 'Groomed',
+            cats: ['caution'], caution: true, pod: 'Bear / Sunrise', lift: 'Bear Mountain Quad',
+            width: '较窄', steepness: '平路极多', crowd: '极少', snowboard: '极易卡平路',
+            guide: '【⚠️官方标蓝·平路多】虽风景绝美安静，但长达 3.2 英里且平路极多，单板极易卡平路！',
+            connected: ['k-bear-claw', 'k-great-eastern'],
+            path: 'M 902 96 C 735 112 528 165 362 256 C 242 322 182 362 138 396', labelPos: { x: 485, y: 178 }
+          },
+          {
+            id: 'k-bear-claw', name: 'Bear Claw', rating: 'blue', terrain: 'Groomed',
+            cats: ['green-to-blue'], pod: 'Bear Mountain', lift: 'Bear Mountain Quad',
+            width: '宽阔', steepness: '阳光蓝道 (Max 23°)', crowd: '适中', snowboard: '极佳',
+            guide: 'Bear 区最受欢迎的阳光宽阔蓝道，比 Snowdon 蓝道更陡。',
+            connected: ['k-wildfire', 'k-outer-limits', 'k-solitude'],
+            path: 'M 426 298 C 435 385 415 475 362 568', labelPos: { x: 438, y: 438 }
+          },
+          {
+            id: 'k-wildfire', name: 'Wildfire', rating: 'black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Bear Mountain', lift: 'Bear Mountain Quad',
+            width: '宽阔', steepness: '经典单黑', crowd: '少', snowboard: '进阶',
+            guide: 'Bear Mountain 阳光宽阔单黑道，下午雪软时非常过瘾。',
+            connected: ['k-bear-claw', 'k-outer-limits'],
+            path: 'M 442 298 C 475 385 468 475 378 568', labelPos: { x: 472, y: 485 }
+          },
+          {
+            id: 'k-outer-limits', name: 'Outer Limits', rating: 'double-black', terrain: 'Groomed',
+            cats: ['black'], pod: 'Bear Mountain', lift: 'Bear Mountain Quad',
+            width: '宽阔', steepness: '极陡双黑 (Max 33°)', crowd: '少', snowboard: '高难',
+            guide: '美东最著名的超陡雪包双黑道，仅供仰望与高手挑战。',
+            connected: ['k-bear-claw', 'k-wildfire'],
+            path: 'M 412 296 C 382 382 364 472 348 566', labelPos: { x: 356, y: 412 }
+          }
+        ],
+        routes: [
+          {
+            id: 'k-r-zero',
+            title: '🟢 Snowshed 零基础练手',
+            sub: 'Snowshed Express Quad：Snowshed Slope → Yodeler · 最宽最稳',
+            trailIds: ['k-snowshed-slope', 'k-yodeler'],
+            focus: { x: 1085, y: 585, scale: 2.05 }
+          },
+          {
+            id: 'k-r-ramshead',
+            title: '🟢 Ramshead 新手进阶 + 树林启蒙',
+            sub: 'Ramshead Express Quad：Easy Street → Caper → Treezy 绿道树林',
+            trailIds: ['k-easy-street', 'k-caper', 'k-treezy'],
+            focus: { x: 1455, y: 455, scale: 1.72 }
+          },
+          {
+            id: 'k-r-blue',
+            title: '🔵 Snowdon 绿转蓝过渡',
+            sub: 'Snowdon Six Express (防风罩)：Bunny Buster → Chute · 坡度均匀',
+            trailIds: ['k-bunny-buster', 'k-chute'],
+            focus: { x: 1200, y: 350, scale: 1.8 }
+          }
+        ]
+      }
+    };
+
+    /**************************************************************************
+     * 3. STATE & DOM REFERENCES
      **************************************************************************/
     const state = {
+      resortId: 'pico', // Default active view: Pico Mountain
       filter: 'all',
       activeRouteId: null,
       selectedTrailId: null,
@@ -1218,12 +1510,14 @@
       downX: 0,
       downY: 0,
       movedDist: 0,
+      lastTapTime: 0,
       lastPinchDist: null,
       lastPinchMid: null
     };
 
     const svg = document.getElementById('map-canvas');
     const viewport = document.getElementById('map-viewport');
+    const terrainLayer = document.getElementById('terrain-layer');
     const liftsLayer = document.getElementById('lifts-layer');
     const trailsLayer = document.getElementById('trails-layer');
     const labelsLayer = document.getElementById('labels-layer');
@@ -1232,15 +1526,23 @@
     const peakJumpBar = document.getElementById('peak-jump-bar');
     const detailPanel = document.getElementById('detail-panel');
     const routesPanel = document.getElementById('routes-panel');
+    const routesPanelTitle = document.getElementById('routes-panel-title');
     const routesList = document.getElementById('routes-list');
     const routeBanner = document.getElementById('route-banner');
     const routeBannerTitle = document.getElementById('route-banner-title');
     const routeBannerDesc = document.getElementById('route-banner-desc');
+    const resortStatsPill = document.getElementById('resort-stats-pill');
     const btnRoutes = document.getElementById('btn-routes');
+    const swPico = document.getElementById('sw-pico');
+    const swKillington = document.getElementById('sw-killington');
 
     /**************************************************************************
-     * 3. HELPERS
+     * 4. HELPERS
      **************************************************************************/
+    function curResort() {
+      return RESORTS[state.resortId];
+    }
+
     function svgEl(tag, attrs = {}) {
       const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
       for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -1253,58 +1555,60 @@
       return '#f1f5f9';
     }
 
-    function getRatingIcon(rating) {
-      if (rating === 'green') return '🟢';
-      if (rating === 'blue') return '🔵';
-      if (rating === 'double-black') return '◆◆';
-      return '◆';
+    function getRatingIcon(rating, terrain) {
+      const base = rating === 'green' ? '🟢' : rating === 'blue' ? '🔵' : rating === 'double-black' ? '◆◆' : '◆';
+      return terrain === 'Glade' ? `${base}🌲` : base;
     }
 
-    function getRatingText(rating) {
-      if (rating === 'green') return '🟢 Easier 绿道';
-      if (rating === 'blue') return '🔵 More Difficult 蓝道';
-      if (rating === 'double-black') return '◆◆ Extremely Difficult 双黑';
-      return '◆ Most Difficult 单黑';
+    function getRatingText(rating, terrain) {
+      let txt = rating === 'green' ? '🟢 Green 绿道' : rating === 'blue' ? '🔵 Blue 蓝道' : rating === 'double-black' ? '◆◆ Double Black 双黑' : '◆ Black 单黑';
+      if (terrain === 'Glade') txt += ' · 🌲 树林';
+      if (terrain === 'Park') txt += ' · 公园';
+      return txt;
     }
 
     function getMatchedTrails() {
+      const trails = curResort().trails;
       if (state.activeRouteId) {
-        const r = PRESET_ROUTES.find(x => x.id === state.activeRouteId);
-        if (r) return TRAILS.filter(t => r.trailIds.includes(t.id));
+        const r = curResort().routes.find(x => x.id === state.activeRouteId);
+        if (r) return trails.filter(t => r.trailIds.includes(t.id));
       }
-      if (state.filter === 'all') return TRAILS;
-      return TRAILS.filter(t => t.cats.includes(state.filter));
+      if (state.filter === 'all') return trails;
+      return trails.filter(t => t.cats.includes(state.filter));
     }
 
     /**************************************************************************
-     * 4. MAP RENDERERS
+     * 5. MAP RENDERERS
      **************************************************************************/
-    function renderLandmarks() {
+    function renderTerrainAndLandmarks() {
+      const r = curResort();
+      terrainLayer.innerHTML = r.terrainSvg;
       landmarksLayer.innerHTML = '';
 
-      PEAKS.forEach(p => {
+      r.peaks.forEach(p => {
         const g = svgEl('g', { filter: 'url(#pillShadow)', style: 'pointer-events:none' });
         g.appendChild(svgEl('polygon', {
           points: `${p.x},${p.y - 9} ${p.x - 6},${p.y + 2} ${p.x + 6},${p.y + 2}`,
-          fill: '#38bdf8', stroke: '#0f172a', 'stroke-width': '1.2'
+          fill: p.warn ? '#f59e0b' : '#38bdf8', stroke: '#0f172a', 'stroke-width': '1.2'
         }));
-        const w = Math.max(114, p.name.length * 6.2 + 14);
+        const w = Math.max(114, p.name.length * 6.5 + 16);
         g.appendChild(svgEl('rect', {
           x: p.x - w / 2, y: p.y - 31, width: w, height: 19, rx: 9.5,
-          fill: 'rgba(15, 23, 42, 0.92)', stroke: 'rgba(148, 163, 184, 0.45)', 'stroke-width': '1'
+          fill: p.warn ? 'rgba(120, 53, 15, 0.94)' : 'rgba(15, 23, 42, 0.92)',
+          stroke: p.warn ? '#f59e0b' : 'rgba(148, 163, 184, 0.45)', 'stroke-width': '1.1'
         }));
         const t = svgEl('text', {
           x: p.x, y: p.y - 18, 'text-anchor': 'middle',
-          fill: '#f8fafc', 'font-size': '10', 'font-weight': '700'
+          fill: p.warn ? '#fef3c7' : '#f8fafc', 'font-size': '10', 'font-weight': '700'
         });
         t.textContent = p.name;
         g.appendChild(t);
         landmarksLayer.appendChild(g);
       });
 
-      BASES.forEach(b => {
+      r.bases.forEach(b => {
         const g = svgEl('g', { filter: 'url(#pillShadow)', style: 'pointer-events:none' });
-        const w = Math.max(92, b.name.length * 6.1 + 14);
+        const w = Math.max(96, b.name.length * 6.2 + 16);
         g.appendChild(svgEl('rect', {
           x: b.x - w / 2, y: b.y - 10, width: w, height: 20, rx: 6,
           fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': '1.2'
@@ -1321,20 +1625,20 @@
 
     function renderLifts() {
       liftsLayer.innerHTML = '';
-      LIFTS.forEach(l => {
-        const g = svgEl('g', { opacity: '0.68', style: 'pointer-events:none' });
+      curResort().lifts.forEach(l => {
+        const g = svgEl('g', { opacity: '0.72', style: 'pointer-events:none' });
         g.appendChild(svgEl('line', {
           x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2,
-          stroke: '#f97316', 'stroke-width': '1.9', 'stroke-dasharray': '6 5'
+          stroke: '#f97316', 'stroke-width': '2', 'stroke-dasharray': '6 5'
         }));
-        g.appendChild(svgEl('circle', { cx: l.x1, cy: l.y1, r: 2.8, fill: '#fb923c' }));
-        g.appendChild(svgEl('circle', { cx: l.x2, cy: l.y2, r: 2.8, fill: '#fb923c' }));
+        g.appendChild(svgEl('circle', { cx: l.x1, cy: l.y1, r: 3, fill: '#fb923c' }));
+        g.appendChild(svgEl('circle', { cx: l.x2, cy: l.y2, r: 3, fill: '#fb923c' }));
 
-        if (state.scale >= 1.55) {
+        if (state.scale >= 1.45) {
           const t = svgEl('text', {
             x: (l.x1 + l.x2) / 2, y: (l.y1 + l.y2) / 2 - 4,
-            'text-anchor': 'middle', fill: '#fdba74', 'font-size': '8.8', 'font-weight': '700',
-            stroke: '#090e1a', 'stroke-width': '3', 'paint-order': 'stroke'
+            'text-anchor': 'middle', fill: '#fdba74', 'font-size': '9', 'font-weight': '700',
+            stroke: '#090f1d', 'stroke-width': '3', 'paint-order': 'stroke'
           });
           t.textContent = `🚡 ${l.name}`;
           g.appendChild(t);
@@ -1347,12 +1651,13 @@
       trailsLayer.innerHTML = '';
       labelsLayer.innerHTML = '';
 
+      const trails = curResort().trails;
       const matched = getMatchedTrails();
       const matchedIds = new Set(matched.map(t => t.id));
       const hasFilter = state.filter !== 'all' || state.activeRouteId !== null;
       const hasSel = state.selectedTrailId !== null;
 
-      const sorted = [...TRAILS].sort((a, b) => {
+      const sorted = [...trails].sort((a, b) => {
         const s = t => (t.id === state.selectedTrailId ? 3 : matchedIds.has(t.id) ? 1 : 0);
         return s(a) - s(b);
       });
@@ -1361,7 +1666,7 @@
         const isMatched = matchedIds.has(t.id);
         const isSelected = t.id === state.selectedTrailId;
         const color = getTrailColor(t.rating);
-        const lineW = isSelected ? 6.6 : (hasFilter && isMatched ? 5.4 : 4.2);
+        const lineW = isSelected ? 6.8 : (hasFilter && isMatched ? 5.5 : 4.2);
 
         let groupClass = 'trail-group';
         if (!isMatched) groupClass += ' dimmed';
@@ -1369,44 +1674,39 @@
 
         const g = svgEl('g', { class: groupClass, 'data-id': t.id });
 
-        // Dashed amber caution halo
         if (t.caution && (isMatched || isSelected)) {
           g.appendChild(svgEl('path', { d: t.path, class: 'trail-caution-halo' }));
         }
 
-        // Animated golden glow when selected
         if (isSelected) {
           g.appendChild(svgEl('path', { d: t.path, class: 'trail-selected-halo' }));
         }
 
-        // Dark alpine casing
         g.appendChild(svgEl('path', {
           d: t.path, class: 'trail-casing', 'stroke-width': lineW + 2.8
         }));
 
-        // Main trail line
         const attrs = { d: t.path, class: 'trail-line', stroke: color, 'stroke-width': lineW };
         if (t.terrain === 'Glade') attrs['stroke-dasharray'] = '8 5';
         g.appendChild(svgEl('path', attrs));
 
-        // Marching ants on selected or active route
         if (isSelected || (state.activeRouteId && isMatched)) {
           g.appendChild(svgEl('path', { d: t.path, class: 'trail-ants' }));
         }
 
-        // 26px invisible hit-target
+        // 26px invisible touch hitbox
         g.appendChild(svgEl('path', { d: t.path, class: 'trail-hit', 'data-id': t.id }));
         trailsLayer.appendChild(g);
 
-        // Clickable pill label
+        // Tappable trail pill label
         if (isMatched || isSelected) {
           const lg = svgEl('g', {
             class: 'trail-label-pill',
             'data-id': t.id,
             opacity: hasSel && !isSelected ? '0.45' : '1'
           });
-          const shortName = t.name.replace(' (Upper & Lower)', '').replace(' & Snowboard Area', '');
-          const textStr = `${getRatingIcon(t.rating)} ${shortName}${t.caution ? ' ⚠️' : ''}`;
+          const shortName = t.name.replace(' (Upper & Lower)', '').replace('Upper / Mid / Lower ', '');
+          const textStr = `${getRatingIcon(t.rating, t.terrain)} ${shortName}${t.caution ? ' ⚠️' : ''}`;
           const w = Math.max(66, textStr.length * 5.6 + 14);
           const px = t.labelPos.x;
           const py = t.labelPos.y;
@@ -1432,7 +1732,7 @@
     }
 
     /**************************************************************************
-     * 5. UI RENDERERS
+     * 6. UI RENDERERS
      **************************************************************************/
     function renderFilters() {
       filterStrip.innerHTML = FILTERS.map(f => {
@@ -1452,13 +1752,14 @@
     }
 
     function renderPeakJump() {
-      peakJumpBar.innerHTML = QUICK_PEAKS.map((p, idx) =>
+      const peaks = curResort().quickPeaks;
+      peakJumpBar.innerHTML = peaks.map((p, idx) =>
         `<button class="peak-pill" data-idx="${idx}">${p.label}</button>`
       ).join('');
 
       peakJumpBar.querySelectorAll('.peak-pill').forEach(btn => {
         btn.addEventListener('click', () => {
-          const p = QUICK_PEAKS[Number(btn.dataset.idx)];
+          const p = peaks[Number(btn.dataset.idx)];
           focusOnPoint(p.x, p.y, p.scale);
         });
       });
@@ -1469,14 +1770,15 @@
         detailPanel.classList.remove('open');
         return;
       }
-      const t = TRAILS.find(x => x.id === state.selectedTrailId);
+      const trails = curResort().trails;
+      const t = trails.find(x => x.id === state.selectedTrailId);
       if (!t) return;
 
       const rClass = t.rating === 'green' ? 'b-green' : t.rating === 'blue' ? 'b-blue' : 'b-black';
       const connectHtml = (t.connected || []).map(cid => {
-        const ct = TRAILS.find(x => x.id === cid);
+        const ct = trails.find(x => x.id === cid);
         if (!ct) return '';
-        return `<button class="connect-chip" data-jump="${ct.id}">${getRatingIcon(ct.rating)} ${ct.name.replace(' (Upper & Lower)', '')}</button>`;
+        return `<button class="connect-chip" data-jump="${ct.id}">${getRatingIcon(ct.rating, ct.terrain)} ${ct.name.replace(' (Upper & Lower)', '')}</button>`;
       }).join('');
 
       detailPanel.innerHTML = `
@@ -1484,29 +1786,36 @@
           <div>
             <h2 class="trail-title">${t.name}</h2>
             <div class="badge-row">
-              <span class="badge ${rClass}">${getRatingText(t.rating)}</span>
-              <span class="badge b-slate">${t.terrain}</span>
-              <span class="badge b-slate">🏔️ ${t.peak}</span>
-              ${t.caution ? '<span class="badge b-amber">⚠️ 注意提醒</span>' : ''}
+              <span class="badge ${rClass}">${getRatingText(t.rating, t.terrain)}</span>
+              <span class="badge b-slate">📍 ${t.pod}</span>
+              ${t.caution ? '<span class="badge b-amber">⚠️ 避坑提醒</span>' : ''}
             </div>
           </div>
           <button id="close-detail" class="panel-close" aria-label="关闭">✕</button>
         </div>
 
         <div class="panel-body">
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-label">最大坡度 (USGS Lidar)</div>
-              <div class="stat-val">${t.pitch}</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">雪道长度 / 特征</div>
-              <div class="stat-val">${t.length}</div>
-            </div>
+          <div class="lift-box">
+            <strong>🚡 对应缆车：</strong>${t.lift}
           </div>
 
-          <div class="lift-box">
-            <strong>🚡 对应缆车：</strong>${t.lifts}
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">雪道宽度</div>
+              <div class="stat-val">${t.width}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">坡度体感</div>
+              <div class="stat-val">${t.steepness}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">拥挤程度</div>
+              <div class="stat-val">${t.crowd}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">单板友好度</div>
+              <div class="stat-val">${t.snowboard}</div>
+            </div>
           </div>
 
           <div class="guide-box ${t.caution ? 'caution' : 'normal'}">
@@ -1535,22 +1844,24 @@
     }
 
     function renderRoutes() {
-      routesList.innerHTML = PRESET_ROUTES.map(r => `
-        <button class="route-card ${state.activeRouteId === r.id ? 'active' : ''}" data-route="${r.id}">
-          <div class="route-card-title">${r.title}</div>
-          <div class="route-card-sub">${r.sub}</div>
+      const r = curResort();
+      routesPanelTitle.textContent = `✨ ${r.name} 精选路线`;
+      routesList.innerHTML = r.routes.map(rt => `
+        <button class="route-card ${state.activeRouteId === rt.id ? 'active' : ''}" data-route="${rt.id}">
+          <div class="route-card-title">${rt.title}</div>
+          <div class="route-card-sub">${rt.sub}</div>
         </button>
       `).join('');
 
       routesList.querySelectorAll('.route-card').forEach(btn => {
         btn.addEventListener('click', () => {
-          const r = PRESET_ROUTES.find(x => x.id === btn.dataset.route);
-          if (!r) return;
-          state.activeRouteId = r.id;
+          const rt = r.routes.find(x => x.id === btn.dataset.route);
+          if (!rt) return;
+          state.activeRouteId = rt.id;
           state.filter = 'all';
           state.selectedTrailId = null;
           state.routesOpen = false;
-          focusOnPoint(r.focus.x, r.focus.y, r.focus.scale);
+          focusOnPoint(rt.focus.x, rt.focus.y, rt.focus.scale);
           updateAll();
         });
       });
@@ -1559,16 +1870,26 @@
       btnRoutes.classList.toggle('active', state.routesOpen);
 
       if (state.activeRouteId) {
-        const r = PRESET_ROUTES.find(x => x.id === state.activeRouteId);
-        routeBannerTitle.textContent = r.title;
-        routeBannerDesc.textContent = r.sub;
-        routeBanner.classList.add('visible');
+        const rt = r.routes.find(x => x.id === state.activeRouteId);
+        if (rt) {
+          routeBannerTitle.textContent = rt.title;
+          routeBannerDesc.textContent = rt.sub;
+          routeBanner.classList.add('visible');
+          resortStatsPill.style.display = 'none';
+        }
       } else {
         routeBanner.classList.remove('visible');
+        resortStatsPill.style.display = 'block';
+        resortStatsPill.textContent = r.stats;
       }
     }
 
     function updateAll() {
+      swPico.classList.toggle('active', state.resortId === 'pico');
+      swPico.setAttribute('aria-selected', String(state.resortId === 'pico'));
+      swKillington.classList.toggle('active', state.resortId === 'killington');
+      swKillington.setAttribute('aria-selected', String(state.resortId === 'killington'));
+
       renderFilters();
       renderLifts();
       renderTrails();
@@ -1576,8 +1897,21 @@
       renderDetailCard();
     }
 
+    function switchResort(resortId) {
+      if (state.resortId === resortId) return;
+      state.resortId = resortId;
+      state.filter = 'all';
+      state.activeRouteId = null;
+      state.selectedTrailId = null;
+      state.routesOpen = false;
+      renderTerrainAndLandmarks();
+      renderPeakJump();
+      resetCamera();
+      updateAll();
+    }
+
     /**************************************************************************
-     * 6. CAMERA & SELECTION
+     * 7. CAMERA & SELECTION
      **************************************************************************/
     function applyTransform(animate = false) {
       viewport.style.transition = animate ? 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
@@ -1620,7 +1954,7 @@
     function selectTrail(id, shouldFocus = false) {
       state.selectedTrailId = id;
       state.routesOpen = false;
-      const t = TRAILS.find(x => x.id === id);
+      const t = curResort().trails.find(x => x.id === id);
       if (t && shouldFocus) {
         focusOnPoint(t.labelPos.x, t.labelPos.y, Math.max(state.scale, 1.85), true);
       }
@@ -1628,7 +1962,7 @@
     }
 
     /**************************************************************************
-     * 7. SMART GESTURES (TAP < 8px VS PAN DRAG VS 2-FINGER PINCH-ZOOM)
+     * 8. SMART GESTURES (TAP < 8px VS PAN VS 2-FINGER PINCH VS DOUBLE-TAP ZOOM)
      **************************************************************************/
     function getSvgPoint(clientX, clientY) {
       const pt = svg.createSVGPoint();
@@ -1702,7 +2036,29 @@
         const target = e.target.closest('[data-id]');
         if (target && target.dataset.id) {
           selectTrail(target.dataset.id, false);
-        } else if (state.selectedTrailId || state.routesOpen) {
+          return;
+        }
+
+        // Double-tap empty canvas to zoom in/out
+        const now = Date.now();
+        if (now - state.lastTapTime < 280) {
+          const pt = getSvgPoint(e.clientX, e.clientY);
+          const nextScale = state.scale < 1.8 ? 2.1 : 1;
+          if (nextScale === 1) {
+            resetCamera();
+          } else {
+            state.tx = pt.x - (pt.x - state.tx) * (nextScale / state.scale);
+            state.ty = pt.y - (pt.y - state.ty) * (nextScale / state.scale);
+            state.scale = nextScale;
+            applyTransform(true);
+            renderLifts();
+          }
+          state.lastTapTime = 0;
+          return;
+        }
+        state.lastTapTime = now;
+
+        if (state.selectedTrailId || state.routesOpen) {
           state.selectedTrailId = null;
           state.routesOpen = false;
           updateAll();
@@ -1729,8 +2085,11 @@
     }, { passive: false });
 
     /**************************************************************************
-     * 8. BUTTON EVENTS & INIT
+     * 9. BUTTON EVENTS & INITIALIZATION
      **************************************************************************/
+    swPico.addEventListener('click', () => switchResort('pico'));
+    swKillington.addEventListener('click', () => switchResort('killington'));
+
     document.getElementById('dismiss-portrait').addEventListener('click', () => {
       document.getElementById('portrait-banner').classList.add('dismissed');
     });
@@ -1781,7 +2140,8 @@
 
     document.getElementById('zoom-fit').addEventListener('click', resetCamera);
 
-    renderLandmarks();
+    // Init default resort (Pico)
+    renderTerrainAndLandmarks();
     renderPeakJump();
     updateAll();
   </script>
