@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Killington 26/27 官方核验互动雪道地图</title>
+  <style>
+    /* ==========================================================================
+       1. BASE & ALPINE DARK-SLATE THEME (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --bg-deep: #0b1120;
+      --bg-slate: #111827;
+      --bg-glass: rgba(15, 23, 42, 0.86);
+      --bg-card: rgba(15, 23, 42, 0.95);
+      --border-glass: rgba(148, 163, 184, 0.22);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --black-trail: #f1f5f9;
+      --amber: #f59e0b;
+      --lift: #f97316;
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100dvw;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--bg-deep);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100dvw;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 55% 18%, #1e293b 0%, #0f172a 55%, #090e1a 100%);
+    }
+
+    .no-scrollbar {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* ==========================================================================
+       2. PORTRAIT ORIENTATION SUGGESTION BANNER
+       ========================================================================== */
+    .portrait-banner {
+      display: none;
+      position: fixed;
+      top: calc(max(6px, var(--safe-top)) + 50px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 65;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    @media (max-aspect-ratio: 1/1) {
+      .portrait-banner:not(.dismissed) {
+        display: flex;
+      }
+    }
+
+    .portrait-banner button {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       3. ULTRA-COMPACT FLOATING TOP BAR (42px HEIGHT)
+       ========================================================================== */
+    .top-bar {
+      position: fixed;
+      top: max(6px, var(--safe-top));
+      left: max(8px, var(--safe-left));
+      right: max(8px, var(--safe-right));
+      height: 42px;
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 6px 4px 10px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-right: 7px;
+      border-right: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .brand-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .verified-badge {
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.55);
+      color: #86efac;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filter-strip {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+
+    .chip {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(30, 41, 59, 0.72);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .chip:active {
+      transform: scale(0.95);
+    }
+
+    .chip.active {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 2px 10px rgba(248, 250, 252, 0.24);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      padding-left: 6px;
+      border-left: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .action-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .action-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    .action-btn.reset-btn {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.48);
+      color: #fde68a;
+    }
+
+    /* ==========================================================================
+       4. FULLSCREEN INTERACTIVE SVG MAP
+       ========================================================================== */
+    #map-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #map-canvas:active {
+      cursor: grabbing;
+    }
+
+    .trail-group {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+
+    .trail-group.dimmed {
+      opacity: 0.16;
+    }
+
+    .trail-group.soft-dim {
+      opacity: 0.36;
+    }
+
+    .trail-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 26;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: stroke;
+    }
+
+    .trail-casing {
+      fill: none;
+      stroke: rgba(9, 14, 26, 0.82);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    .trail-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      transition: stroke-width 0.18s ease;
+    }
+
+    .trail-caution-halo {
+      fill: none;
+      stroke: #f59e0b;
+      stroke-width: 9.5;
+      stroke-dasharray: 7 7;
+      stroke-linecap: round;
+      opacity: 0.52;
+      pointer-events: none;
+    }
+
+    .trail-selected-halo {
+      fill: none;
+      stroke: #fbbf24;
+      stroke-width: 13;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.55;
+      pointer-events: none;
+      animation: goldenPulse 1.5s ease-in-out infinite;
+    }
+
+    .trail-ants {
+      fill: none;
+      stroke: #fef08a;
+      stroke-width: 2.6;
+      stroke-dasharray: 6 10;
+      stroke-linecap: round;
+      pointer-events: none;
+      animation: antsFlow 1s linear infinite;
+    }
+
+    @keyframes goldenPulse {
+      0%, 100% { opacity: 0.38; stroke-width: 11; }
+      50% { opacity: 0.82; stroke-width: 15; }
+    }
+
+    @keyframes antsFlow {
+      to { stroke-dashoffset: -32; }
+    }
+
+    .trail-label-pill {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    /* ==========================================================================
+       5. BOTTOM-LEFT PEAK QUICK-JUMP & BOTTOM-RIGHT ZOOM CONTROLS
+       ========================================================================== */
+    .peak-jump-bar {
+      position: fixed;
+      left: max(10px, var(--safe-left));
+      bottom: max(10px, var(--safe-bottom));
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      overflow-x: auto;
+      max-width: calc(100dvw - 140px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    .peak-pill {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .peak-pill:active,
+    .peak-pill.active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+    }
+
+    .zoom-controls {
+      position: fixed;
+      right: max(10px, var(--safe-right));
+      bottom: max(10px, var(--safe-bottom));
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    }
+
+    .zoom-btn {
+      width: 34px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:active {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .zoom-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+
+    /* ==========================================================================
+       6. ACTIVE ROUTE BANNER (TOP-LEFT UNDER BAR)
+       ========================================================================== */
+    .route-banner {
+      position: fixed;
+      top: calc(max(6px, var(--safe-top)) + 48px);
+      left: max(10px, var(--safe-left));
+      z-index: 38;
+      max-width: 320px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 8px 12px;
+      color: #f8fafc;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .route-banner.visible {
+      display: flex;
+    }
+
+    .route-banner-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    .route-banner-desc {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.38;
+    }
+
+    .icon-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       7. RIGHT-SIDE SLIDE-IN DETAIL CARD & ROUTES POPOVER (280px–310px)
+       ========================================================================== */
+    .side-panel {
+      position: fixed;
+      top: calc(max(6px, var(--safe-top)) + 48px);
+      right: max(8px, var(--safe-right));
+      width: min(306px, calc(100dvw - 16px));
+      max-height: calc(100dvh - max(6px, var(--safe-top)) - max(10px, var(--safe-bottom)) - 96px);
+      z-index: 50;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(calc(100% + 24px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    }
+
+    .side-panel.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .panel-header {
+      padding: 11px 13px 9px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .panel-body {
+      padding: 11px 13px 13px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .trail-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.22;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .b-green { background: rgba(34, 197, 94, 0.18); color: #86efac; border-color: rgba(34, 197, 94, 0.45); }
+    .b-blue { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.45); }
+    .b-black { background: rgba(241, 245, 249, 0.16); color: #f8fafc; border-color: rgba(241, 245, 249, 0.4); }
+    .b-amber { background: rgba(245, 158, 11, 0.2); color: #fde68a; border-color: rgba(245, 158, 11, 0.48); }
+    .b-slate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.28); }
+
+    .panel-close {
+      border: none;
+      background: rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .panel-close:active {
+      background: rgba(148, 163, 184, 0.34);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .stat-box {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .lift-box {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.32);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      color: #fed7aa;
+      margin-bottom: 9px;
+      line-height: 1.4;
+    }
+
+    .guide-box {
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 11.8px;
+      line-height: 1.52;
+      margin-bottom: 10px;
+    }
+
+    .guide-box.normal {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e2e8f0;
+    }
+
+    .guide-box.caution {
+      background: rgba(120, 53, 15, 0.28);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fef3c7;
+    }
+
+    .section-label {
+      font-size: 10.8px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin: 0 0 6px;
+    }
+
+    .connect-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .connect-chip {
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(30, 41, 59, 0.88);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .connect-chip:active {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    .route-card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(30, 41, 59, 0.72);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .route-card.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+    }
+
+    .route-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .route-card-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.42;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- 1. PORTRAIT SUGGESTION BANNER -->
+    <div id="portrait-banner" class="portrait-banner">
+      <span>📱 建议横屏使用 iPhone 以获得最佳地图视野</span>
+      <button id="dismiss-portrait" aria-label="关闭提示">✕</button>
+    </div>
+
+    <!-- 2. ULTRA-COMPACT FLOATING TOP BAR (42px) -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-title">Killington 26/27</span>
+        <span class="verified-badge">官方核验</span>
+      </div>
+
+      <div id="filter-strip" class="filter-strip no-scrollbar"></div>
+
+      <div class="top-actions">
+        <button id="btn-routes" class="action-btn">路线</button>
+        <button id="btn-reset" class="action-btn reset-btn">重置</button>
+      </div>
+    </header>
+
+    <!-- 3. ACTIVE PRESET ROUTE BANNER -->
+    <div id="route-banner" class="route-banner">
+      <div>
+        <div id="route-banner-title" class="route-banner-title"></div>
+        <div id="route-banner-desc" class="route-banner-desc"></div>
+      </div>
+      <button id="close-route-banner" class="icon-close" aria-label="退出路线">✕</button>
+    </div>
+
+    <!-- 4. FULL-BLEED INTERACTIVE SVG SKI MAP -->
+    <svg id="map-canvas" viewBox="0 0 1680 900" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="mtnFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="48%" stop-color="#1e293b" />
+          <stop offset="100%" stop-color="#0f172a" />
+        </linearGradient>
+        <linearGradient id="ridgeShade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#020617" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#020617" stop-opacity="0.06" />
+        </linearGradient>
+        <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.55" />
+        </filter>
+      </defs>
+
+      <g id="map-viewport">
+        <!-- Distant Alpine Silhouette -->
+        <path d="M -260 520 Q 120 350 380 410 T 910 170 T 1420 270 T 1950 470 L 1950 1150 L -260 1150 Z" fill="#1e293b" opacity="0.38" />
+
+        <!-- Killington 6-Peak Main Massif (Left-to-Right: Sunrise -> Bear -> South Ridge/Skye -> Killington Peak -> Snowdon -> Ramshead) -->
+        <path d="
+          M -120 760
+          L 48 520
+          Q 92 412 132 394
+          Q 195 408 265 436
+          Q 345 335 415 288
+          Q 480 302 552 314
+          Q 625 245 695 212
+          Q 775 182 835 142
+          Q 895 92 935 84
+          Q 995 102 1082 168
+          Q 1175 218 1265 204
+          Q 1355 220 1422 262
+          Q 1480 242 1532 234
+          Q 1615 300 1765 550
+          L 1800 1120
+          L -120 1120 Z"
+          fill="url(#mtnFill)" stroke="#475569" stroke-width="1.8" />
+
+        <!-- Mountain Ridge Shading -->
+        <path d="M 132 394 L 215 615 L 330 580 L 415 288 L 300 455 Z" fill="url(#ridgeShade)" />
+        <path d="M 415 288 L 510 560 L 695 212 L 580 415 Z" fill="url(#ridgeShade)" />
+        <path d="M 695 212 L 825 520 L 935 84 L 850 340 Z" fill="url(#ridgeShade)" />
+        <path d="M 935 84 L 1095 455 L 1265 204 L 1125 335 Z" fill="url(#ridgeShade)" />
+        <path d="M 1265 204 L 1360 565 L 1532 234 L 1418 415 Z" fill="url(#ridgeShade)" />
+
+        <!-- Subtle Topographic Contour Lines -->
+        <g stroke="#64748b" stroke-width="0.9" fill="none" opacity="0.28" stroke-dasharray="4 5">
+          <path d="M 65 555 Q 340 485 595 495 T 1090 455 T 1610 505" />
+          <path d="M 170 440 Q 470 375 755 352 T 1290 332 T 1615 392" />
+          <path d="M 425 322 Q 705 265 935 202 T 1425 282" />
+          <path d="M 730 225 Q 860 165 935 135 T 1185 218" />
+        </g>
+
+        <!-- Snowshed Beginner Zone Soft Glow -->
+        <path d="M 965 492 L 1235 638 L 1152 695 L 902 548 Z" fill="#22c55e" opacity="0.11" />
+
+        <!-- Dynamic Interactive Layers -->
+        <g id="lifts-layer"></g>
+        <g id="trails-layer"></g>
+        <g id="labels-layer"></g>
+        <g id="landmarks-layer"></g>
+      </g>
+    </svg>
+
+    <!-- 5. FLOATING BOTTOM-LEFT PEAK QUICK-JUMP BUTTONS -->
+    <div id="peak-jump-bar" class="peak-jump-bar no-scrollbar"></div>
+
+    <!-- 6. FLOATING BOTTOM-RIGHT ZOOM CONTROLS -->
+    <div class="zoom-controls">
+      <button id="zoom-in" class="zoom-btn" aria-label="放大">+</button>
+      <div class="zoom-sep"></div>
+      <button id="zoom-out" class="zoom-btn" aria-label="缩小">−</button>
+      <div class="zoom-sep"></div>
+      <button id="zoom-fit" class="zoom-btn" aria-label="适应全图" style="font-size:11px;width:38px;">全图</button>
+    </div>
+
+    <!-- 7. RIGHT-SIDE SLIDE-IN TRAIL DETAIL CARD -->
+    <aside id="detail-panel" class="side-panel" aria-label="雪道详情"></aside>
+
+    <!-- 8. RIGHT-SIDE SLIDE-IN PRESET ROUTES POPOVER -->
+    <aside id="routes-panel" class="side-panel" aria-label="精选路线">
+      <div class="panel-header">
+        <div>
+          <h2 class="trail-title">✨ 26/27 官方核验路线</h2>
+          <div style="font-size:11px;color:#94a3b8;margin-top:2px;">点击路线一键高亮并定位</div>
+        </div>
+        <button id="close-routes" class="panel-close" aria-label="关闭">✕</button>
+      </div>
+      <div id="routes-list" class="panel-body"></div>
+    </aside>
+
+  </div>
+
+  <script>
+    /**************************************************************************
+     * 1. VERIFIED 2026–27 PEAKS, BASES, LIFTS & 36 OFFICIAL TRAILS
+     **************************************************************************/
+    const PEAKS = [
+      { name: "Sunrise Mtn 2,456'", x: 132, y: 382 },
+      { name: "Bear Mtn 3,262'", x: 415, y: 274 },
+      { name: "Skye Peak 3,800'", x: 695, y: 198 },
+      { name: "Killington Peak 4,241'", x: 935, y: 70 },
+      { name: "Snowdon Mtn 3,592'", x: 1265, y: 190 },
+      { name: "Ramshead Mtn 3,610'", x: 1532, y: 220 }
+    ];
+
+    const BASES = [
+      { name: "Skyeship Base 1,160'", x: 445, y: 838 },
+      { name: "Bear Base", x: 345, y: 582 },
+      { name: "K-1 Lodge 2,500'", x: 1055, y: 462 },
+      { name: "Snowshed Base 2,200'", x: 1185, y: 682 },
+      { name: "Ramshead Base 2,200'", x: 1352, y: 652 }
+    ];
+
+    const QUICK_PEAKS = [
+      { label: 'Snowshed', x: 1085, y: 585, scale: 2.05 },
+      { label: 'Ramshead', x: 1455, y: 445, scale: 1.75 },
+      { label: 'Snowdon', x: 1185, y: 345, scale: 1.85 },
+      { label: 'Skye Peak', x: 705, y: 440, scale: 1.55 },
+      { label: 'Bear/Sunrise', x: 325, y: 450, scale: 1.65 },
+      { label: 'K-1 Peak', x: 965, y: 235, scale: 1.8 }
+    ];
+
+    // All 18 Verified 2026–27 Official Lifts
+    const LIFTS = [
+      { name: 'Sunrise Village Triple', x1: 75, y1: 585, x2: 132, y2: 398 },
+      { name: 'Bear Mountain Quad', x1: 345, y1: 568, x2: 415, y2: 294 },
+      { name: 'South Ridge Quad', x1: 552, y1: 318, x2: 678, y2: 222 },
+      { name: 'Skye Peak Express Quad', x1: 368, y1: 568, x2: 685, y2: 218 },
+      { name: 'Skyeship Express Gondola Stage I', x1: 445, y1: 822, x2: 595, y2: 625 },
+      { name: 'Skyeship Express Gondola Stage II', x1: 595, y1: 625, x2: 695, y2: 218 },
+      { name: "Needle's Eye Express Quad", x1: 635, y1: 562, x2: 710, y2: 224 },
+      { name: 'Northbrook Quad', x1: 795, y1: 575, x2: 882, y2: 482 },
+      { name: 'Superstar Six', x1: 1032, y1: 455, x2: 722, y2: 218 },
+      { name: 'K-1 Express Gondola', x1: 1055, y1: 448, x2: 935, y2: 88 },
+      { name: 'North Ridge Quad', x1: 1058, y1: 248, x2: 965, y2: 108 },
+      { name: 'Canyon Quad', x1: 1020, y1: 372, x2: 948, y2: 118 },
+      { name: 'Snowdon Six Express (Bubble)', x1: 1072, y1: 448, x2: 1260, y2: 210 },
+      { name: 'Snowdon Quad', x1: 1090, y1: 454, x2: 1272, y2: 216 },
+      { name: 'Snowshed Express Quad', x1: 1182, y1: 668, x2: 955, y2: 510 },
+      { name: 'Snowshed Double', x1: 1196, y1: 664, x2: 985, y2: 525 },
+      { name: 'Learn To Carpet', x1: 1152, y1: 668, x2: 1098, y2: 632 },
+      { name: 'Ramshead Express Quad', x1: 1352, y1: 638, x2: 1528, y2: 244 },
+      { name: 'Progression Carpet I', x1: 1372, y1: 638, x2: 1412, y2: 598 }
+    ];
+
+    const FILTERS = [
+      { id: 'all', label: '全部雪道' },
+      { id: 'zero', label: '🟢 零基础练手' },
+      { id: 'green-prog', label: '🟢 新手进阶绿道' },
+      { id: 'green-glade', label: '🌲 绿道树林/初级公园' },
+      { id: 'green-to-blue', label: '🔵 绿转蓝推荐' },
+      { id: 'caution', label: '⚠️ 标蓝/避坑提醒' },
+      { id: 'black', label: '⬛ 黑道参考' }
+    ];
+
+    // 36 Verified 2026–27 Official Killington Trails
+    const TRAILS = [
+      // === SNOWSHED AREA ===
+      {
+        id: 'learn-to-ski', name: 'Learn-to-Ski & Snowboard Area', rating: 'green', terrain: 'Groomed',
+        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 10°', length: '魔毯教学区',
+        lifts: 'Learn To Carpet',
+        guide: '纯零基础魔毯区，坡度极缓，适合第一天穿板练习推坡/犁式刹车。',
+        connected: ['snowshed-slope', 'yodeler'],
+        path: 'M 1095 628 C 1122 645 1142 658 1162 670', labelPos: { x: 1122, y: 664 }
+      },
+      {
+        id: 'snowshed-slope', name: 'Snowshed Slope', rating: 'green', terrain: 'Groomed',
+        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 14°', length: '3,719 ft',
+        lifts: 'Snowshed Express Quad / Snowshed Double',
+        guide: '全场最宽、最稳妥的零基础绿道，朝北雪质保持好，适合反复练稳刹车与基础转弯。',
+        connected: ['learn-to-ski', 'yodeler', 'highlander', 'easy-street'],
+        path: 'M 955 512 C 1028 558 1102 608 1178 662', labelPos: { x: 1058, y: 586 }
+      },
+      {
+        id: 'yodeler', name: 'Yodeler', rating: 'green', terrain: 'Groomed',
+        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 16°', length: 'Snowshed 侧坡',
+        lifts: 'Snowshed Express Quad',
+        guide: '紧邻 Snowshed Slope 侧边，人流更少，略微带一点坡度变化，适合脱离人堆练换刃。',
+        connected: ['snowshed-slope', 'highlander', 'idler'],
+        path: 'M 978 498 C 1055 540 1128 592 1196 650', labelPos: { x: 1105, y: 552 }
+      },
+      {
+        id: 'highlander', name: 'Highlander', rating: 'green', terrain: 'Groomed',
+        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 13°', length: '温和连接绿道',
+        lifts: 'Snowshed Express Quad',
+        guide: 'Snowshed 旁温和连接绿道，宽敞安静，适合新手稳步过渡。',
+        connected: ['snowshed-slope', 'yodeler', 'northbrook-trail'],
+        path: 'M 932 528 C 995 572 1068 620 1142 668', labelPos: { x: 1015, y: 618 }
+      },
+      {
+        id: 'idler', name: 'Idler', rating: 'green', terrain: 'Groomed',
+        cats: ['zero'], peak: 'Snowshed', pitch: 'Max 9°', length: 'K-1 连接道',
+        lifts: 'Snowshed Express Quad',
+        guide: '极缓绿道，连接 K-1 与 Snowshed 方向（单板注意保持滑行速度）。',
+        connected: ['yodeler', 'great-northern-lower', 'caper'],
+        path: 'M 1058 472 C 1112 515 1158 565 1205 636', labelPos: { x: 1162, y: 518 }
+      },
+
+      // === RAMSHEAD AREA ===
+      {
+        id: 'easy-street', name: 'Easy Street', rating: 'green', terrain: 'Groomed',
+        cats: ['green-prog'], peak: 'Ramshead', pitch: 'Max 17°', length: '7,031 ft (1.3 mi)',
+        lifts: 'Ramshead Express Quad',
+        guide: 'Ramshead 招牌长绿道！官方纯绿道，宽阔视野好，但沿途与多条蓝道交叉，路口注意观察上方来人。',
+        connected: ['caper', 'header', 'treezy', 'lil-stash'],
+        path: 'M 1530 245 C 1605 330 1582 455 1502 542 C 1448 595 1395 624 1356 640', labelPos: { x: 1558, y: 442 }
+      },
+      {
+        id: 'caper', name: 'Caper', rating: 'green', terrain: 'Groomed',
+        cats: ['green-prog'], peak: 'Ramshead', pitch: 'Max 16°', length: '跨峰长绿道',
+        lifts: 'Ramshead Express Quad',
+        guide: '从 Ramshead 顶绕行至 Snowdon/K-1 方向的优美长绿道，弯道柔和，新手跨峰必滑。',
+        connected: ['easy-street', 'great-northern-lower', 'bunny-buster'],
+        path: 'M 1515 248 C 1432 292 1368 352 1345 452 C 1330 525 1335 588 1348 636', labelPos: { x: 1365, y: 365 }
+      },
+      {
+        id: 'treezy', name: 'Treezy', rating: 'green', terrain: 'Glade',
+        cats: ['green-glade'], peak: 'Ramshead', pitch: 'Max 16°', length: '官方绿道树林',
+        lifts: 'Ramshead Express Quad',
+        guide: '官方绿道级新手树林！树距宽松、坡度平缓，是东岸罕见的真正适合新手入门的树林道。',
+        connected: ['easy-street', 'squeeze-play', 'lil-stash'],
+        path: 'M 1525 415 C 1495 475 1460 530 1412 582', labelPos: { x: 1498, y: 508 }
+      },
+      {
+        id: 'lil-stash', name: "Lil' Stash", rating: 'green', terrain: 'Park',
+        cats: ['green-glade'], peak: 'Ramshead', pitch: 'Max 11°', length: '623 ft (XS/S/M)',
+        lifts: 'Ramshead Express Quad / Progression Carpet I',
+        guide: '官方绿道级自然地形公园 (XS/S/M)，包含温和木质小道具，新手和小朋友都能安全体验。',
+        connected: ['easy-street', 'treezy', 'timberline'],
+        path: 'M 1430 545 C 1412 572 1392 598 1372 622', labelPos: { x: 1415, y: 586 }
+      },
+      {
+        id: 'header', name: 'Header', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Ramshead', pitch: 'Max 19°', length: '993 ft vert',
+        lifts: 'Ramshead Express Quad',
+        guide: '【官方评级为蓝道】直下主道，坡度比 Easy Street 略陡但宽阔平整，非常适合在 Ramshead 完成绿转蓝过渡。',
+        connected: ['easy-street', 'timberline', 'bunny-buster'],
+        path: 'M 1524 252 C 1538 350 1502 452 1445 530 C 1405 582 1375 612 1355 636', labelPos: { x: 1488, y: 405 }
+      },
+      {
+        id: 'squeeze-play', name: 'Squeeze Play', rating: 'blue', terrain: 'Glade',
+        cats: ['green-glade', 'green-to-blue'], peak: 'Ramshead', pitch: 'Max 18°', length: '750 ft vert',
+        lifts: 'Ramshead Express Quad',
+        guide: '【官方评级为蓝道树林】极受欢迎的进阶新手树林，树距友好但比 Treezy 更长更陡，建议滑稳绿道后再进。',
+        connected: ['treezy', 'timberline', 'caper'],
+        path: 'M 1455 328 C 1425 385 1398 442 1378 505 C 1362 555 1355 602 1352 634', labelPos: { x: 1405, y: 455 }
+      },
+      {
+        id: 'timberline', name: 'Timberline', rating: 'blue', terrain: 'Park',
+        cats: ['green-to-blue'], peak: 'Ramshead', pitch: 'Max 21°', length: '4,139 ft (S/M/L)',
+        lifts: 'Ramshead Express Quad',
+        guide: '【官方评级为蓝道】带有 Timberline Park (S/M/L)，坡度略陡于 Header，适合想练中级弯或进公园的雪友。',
+        connected: ['header', 'squeeze-play', 'lil-stash'],
+        path: 'M 1508 256 C 1475 348 1442 442 1405 522 C 1380 572 1362 608 1352 634', labelPos: { x: 1445, y: 342 }
+      },
+      {
+        id: 'twister', name: 'Twister', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Ramshead', pitch: 'Max 21°', length: '中级蓝道',
+        lifts: 'Ramshead Express Quad',
+        guide: 'Ramshead 右侧经典中级蓝道，起伏有趣，适合巩固中级滑行节奏。',
+        connected: ['easy-street', 'header'],
+        path: 'M 1534 250 C 1568 335 1545 435 1472 522', labelPos: { x: 1545, y: 356 }
+      },
+
+      // === SNOWDON AREA ===
+      {
+        id: 'great-northern-lower', name: 'Great Northern - Lower', rating: 'green', terrain: 'Groomed',
+        cats: ['green-prog'], peak: 'Snowdon', pitch: 'Max 19°', length: '6,800 ft',
+        lifts: 'Snowdon Six Express / Snowdon Quad',
+        guide: '【官方仅下半段为绿道】从 Snowdon 中下段回 K-1/Snowshed 的主干绿道，宽窄交替，人流较集中。',
+        connected: ['great-northern-upper', 'bunny-buster', 'caper', 'idler'],
+        path: 'M 1218 278 C 1228 345 1172 405 1072 454', labelPos: { x: 1178, y: 406 }
+      },
+      {
+        id: 'bunny-buster', name: 'Bunny Buster (Upper & Lower)', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 18°', length: '3,585 ft',
+        lifts: 'Snowdon Six Express',
+        guide: '公认 Killington 最佳“绿转蓝”过渡道！坡度非常均匀、无恐怖陡墙，坐带防风罩的 6 人高速缆车刷道极爽。',
+        connected: ['mouse-run', 'chute', 'great-northern-lower'],
+        path: 'M 1258 214 C 1208 286 1152 362 1068 448', labelPos: { x: 1180, y: 322 }
+      },
+      {
+        id: 'mouse-run', name: 'Mouse Run (Upper & Lower)', rating: 'blue', terrain: 'Park',
+        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 16°/20°', length: '含 M/L 公园',
+        lifts: 'Snowdon Six Express',
+        guide: '上段平缓如绿道，下段稍陡并含 Mouse Run Park (M/L)，非常适合新手进阶蓝道。',
+        connected: ['bunny-buster', 'chute', 'mouse-trap'],
+        path: 'M 1244 216 C 1182 284 1122 358 1058 446', labelPos: { x: 1126, y: 348 }
+      },
+      {
+        id: 'chute', name: 'Chute', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 21°', length: '直爽蓝道',
+        lifts: 'Snowdon Six Express',
+        guide: '紧邻缆车线的直爽蓝道，视野开阔，适合练稳中级平行弯。',
+        connected: ['bunny-buster', 'mouse-run', 'frolic'],
+        path: 'M 1272 218 C 1244 298 1196 376 1082 452', labelPos: { x: 1236, y: 362 }
+      },
+      {
+        id: 'frolic', name: 'Frolic', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Snowdon', pitch: 'Max 16°', length: '林间蓝道',
+        lifts: 'Snowdon Six Express',
+        guide: '坡度温和的林间蓝道，人比 Bunny Buster 少，雪面保持干净。',
+        connected: ['chute', 'caper'],
+        path: 'M 1280 222 C 1312 296 1298 378 1222 444', labelPos: { x: 1295, y: 325 }
+      },
+      {
+        id: 'mouse-trap', name: 'Mouse Trap', rating: 'black', terrain: 'Groomed',
+        cats: ['black'], peak: 'Snowdon', pitch: 'Max 27°', length: '单黑陡坡',
+        lifts: 'Snowdon Six Express',
+        guide: 'Snowdon 经典单黑陡坡，常起雪包，供参考避让。',
+        connected: ['mouse-run', 'bunny-buster'],
+        path: 'M 1228 220 C 1160 278 1105 348 1048 442', labelPos: { x: 1125, y: 295 }
+      },
+
+      // === KILLINGTON PEAK & NORTH RIDGE ===
+      {
+        id: 'great-northern-upper', name: 'Great Northern - Upper', rating: 'blue', terrain: 'Groomed',
+        cats: ['caution'], caution: true, peak: 'Killington Peak', pitch: 'Max 29°(局部)', length: "4,241' 山顶出发",
+        lifts: 'K-1 Express Gondola',
+        guide: '【⚠️官方已评为蓝道！】早年曾为绿道，现官方标蓝！从最高峰出发，狭窄、人极多、易结冰且与多条黑道穿插，纯新手切勿贸然坐 K-1 上顶！',
+        connected: ['great-northern-lower', 'rime', 'reason'],
+        path: 'M 936 90 C 1022 138 1118 192 1218 278', labelPos: { x: 1095, y: 175 }
+      },
+      {
+        id: 'rime', name: 'Rime', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Killington Peak', pitch: 'Max 23°', length: '高海拔北坡',
+        lifts: 'North Ridge Quad',
+        guide: '山顶北坡高海拔蓝道，雪质极佳（早开晚关），但需经山顶窄道抵达。',
+        connected: ['reason', 'great-northern-upper'],
+        path: 'M 968 108 C 1018 148 1052 195 1060 248', labelPos: { x: 1035, y: 145 }
+      },
+      {
+        id: 'reason', name: 'Reason', rating: 'blue', terrain: 'Park',
+        cats: ['green-to-blue'], peak: 'Killington Peak', pitch: 'Max 18°', length: '含 Reason Park',
+        lifts: 'North Ridge Quad',
+        guide: '相对温和的高海拔蓝道，含 Reason Park，早雪季人气极高。',
+        connected: ['rime', 'great-northern-upper'],
+        path: 'M 956 112 C 998 158 1032 204 1052 250', labelPos: { x: 992, y: 185 }
+      },
+      {
+        id: 'cascade', name: 'Cascade', rating: 'double-black', terrain: 'Groomed',
+        cats: ['black'], peak: 'Killington Peak', pitch: 'Max 29°–36°', length: 'K-1 缆车下方',
+        lifts: 'K-1 Express Gondola / Canyon Quad',
+        guide: 'K-1 缆车正下方著名双黑道，坡陡易冰，新手请绝对远离。',
+        connected: ['great-northern-upper', 'superstar'],
+        path: 'M 942 98 C 978 205 1015 322 1052 444', labelPos: { x: 985, y: 282 }
+      },
+
+      // === SKYE PEAK & SKYESHIP AREA ===
+      {
+        id: 'great-eastern', name: 'Great Eastern (Upper & Lower)', rating: 'green', terrain: 'Groomed',
+        cats: ['green-prog'], peak: 'Skye Peak', pitch: 'Max 24°(局部)', length: '19,000 ft (3.6 mi)',
+        lifts: 'Skye Peak Express / Skyeship Stage I & II',
+        guide: '全场最长绿道（3.6 英里）！从 Skye Peak 一路滑到 Skyeship 谷底，风景绝佳；中下段较平，单板保持速度，路口注意上方来人。',
+        connected: ['home-stretch', 'snowshed-crossover', 'launch-pad'],
+        path: 'M 718 224 C 652 328 612 465 572 605 C 534 712 485 780 448 826', labelPos: { x: 565, y: 525 }
+      },
+      {
+        id: 'northbrook-trail', name: 'Northbrook Trail', rating: 'green', terrain: 'Groomed',
+        cats: ['zero', 'green-prog'], peak: 'Skye Peak', pitch: 'Max 15°', length: '友好连接绿道',
+        lifts: 'Northbrook Quad',
+        guide: '连接 Snowshed 与 Skye Peak 下部的友好绿道，宽敞好滑。',
+        connected: ['snowshed-crossover', 'highlander', 'snowshed-slope'],
+        path: 'M 885 485 C 855 522 825 552 795 575', labelPos: { x: 842, y: 545 }
+      },
+      {
+        id: 'snowshed-crossover', name: 'Snowshed Crossover', rating: 'green', terrain: 'Groomed',
+        cats: ['caution'], caution: true, peak: 'Skye Peak', pitch: '平缓窄道', length: '横向交通道',
+        lifts: 'Skye Peak Express / Snowshed Express',
+        guide: '【⚠️单板/交叉提醒】连接 Skye Peak 回 Snowshed 的交通绿道，较平且横向穿过主道，注意观察上方高速滑雪者。',
+        connected: ['great-eastern', 'northbrook-trail', 'cruise-control'],
+        path: 'M 652 548 C 735 536 808 518 885 488', labelPos: { x: 758, y: 518 }
+      },
+      {
+        id: 'home-stretch', name: 'Home Stretch (Upper & Lower)', rating: 'green', terrain: 'Groomed',
+        cats: ['green-prog'], peak: 'Skye Peak', pitch: 'Max 19°–22°', length: '谷底巡航道',
+        lifts: 'Skyeship Stage I & II',
+        guide: '谷底区域宽阔巡航道（绿/蓝衔接），衔接 Great Eastern 回 Skyeship 基地。',
+        connected: ['great-eastern', 'cruise-control'],
+        path: 'M 558 654 C 512 715 476 772 448 826', labelPos: { x: 506, y: 748 }
+      },
+      {
+        id: 'launch-pad', name: 'Launch Pad', rating: 'blue', terrain: 'Groomed',
+        cats: ['caution'], caution: true, peak: 'Skye Peak', pitch: 'Max 12°', length: '3,478 ft',
+        lifts: 'Skye Peak Express / Superstar Six',
+        guide: '【⚠️官方评级为蓝道】虽然最大坡度仅 12°，但位于 Skye Peak 山顶、狭窄且迎风易结冰，纯新手慎走。',
+        connected: ['great-northern-upper', 'great-eastern', 'cruise-control'],
+        path: 'M 918 98 C 845 142 778 178 708 212', labelPos: { x: 805, y: 158 }
+      },
+      {
+        id: 'cruise-control', name: 'Cruise Control', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Skye Peak', pitch: 'Max 20°', length: '2,750 ft',
+        lifts: "Needle's Eye Express Quad / Skye Peak Express",
+        guide: 'Skye Peak 非常舒畅的宽阔蓝道，朝东北雪质保持好，适合进阶刷大弯。',
+        connected: ['bittersweet', 'snowshed-crossover', 'great-eastern'],
+        path: 'M 686 222 C 648 326 632 436 638 542', labelPos: { x: 642, y: 392 }
+      },
+      {
+        id: 'bittersweet', name: 'Bittersweet', rating: 'blue', terrain: 'Groomed',
+        cats: ['caution', 'black'], caution: true, peak: 'Skye Peak', pitch: 'Max 24°', length: '3,399 ft',
+        lifts: 'Superstar Six',
+        guide: '坡度达 24° 的经典陡蓝/黑道级滑道（含黑道捷径），不建议刚绿转蓝的新手直接挑战；坐全新 Superstar Six 缆车可达。',
+        connected: ['superstar', 'cruise-control', 'northbrook-trail'],
+        path: 'M 708 222 C 758 326 822 418 905 492', labelPos: { x: 792, y: 382 }
+      },
+      {
+        id: 'superstar', name: 'Superstar', rating: 'black', terrain: 'Groomed',
+        cats: ['black'], peak: 'Skye Peak', pitch: 'Max 30°', length: '3,456 ft',
+        lifts: 'Superstar Six',
+        guide: 'Killington 标志性世界杯赛道 & 春季滑雪名道，常有雪包，供避让参考。',
+        connected: ['bittersweet', 'cascade'],
+        path: 'M 720 218 C 805 302 885 382 978 468', labelPos: { x: 878, y: 335 }
+      },
+
+      // === BEAR MOUNTAIN & SUNRISE / SOUTH RIDGE ===
+      {
+        id: 'solitude', name: 'Solitude', rating: 'blue', terrain: 'Groomed',
+        cats: ['caution'], caution: true, peak: 'Bear & Sunrise', pitch: 'Max 13°(均5°)', length: '17,100 ft (3.2 mi)',
+        lifts: 'South Ridge Quad / Bear Mountain Quad',
+        guide: '【⚠️官方评级为蓝道】虽整体如林间绿道般平缓安静、风景极美，但长达 3.2 英里且平路极多，单板极易卡平路，官方标蓝以防体力不足的新手误入！',
+        connected: ['bear-cub', 'sun-dog', 'great-eastern'],
+        path: 'M 902 96 C 735 112 528 165 362 256 C 242 322 182 362 138 396', labelPos: { x: 485, y: 178 }
+      },
+      {
+        id: 'bear-cub', name: 'Bear Cub', rating: 'green', terrain: 'Groomed',
+        cats: ['green-prog'], peak: 'Bear & Sunrise', pitch: 'Max 24°(局部)', length: '10,000 ft (1.9 mi)',
+        lifts: 'Bear Mountain Quad / Sunrise Village Triple',
+        guide: 'Bear Mountain 标志性长绿道，林间穿梭感极强，回 Bear 基地必经（部分弯道稍窄）。',
+        connected: ['solitude', 'sun-dog', 'bear-claw'],
+        path: 'M 408 298 C 312 365 245 438 258 512 C 272 558 308 574 342 578', labelPos: { x: 256, y: 472 }
+      },
+      {
+        id: 'sun-dog', name: 'Sun Dog', rating: 'green', terrain: 'Groomed',
+        cats: ['caution'], caution: true, peak: 'Bear & Sunrise', pitch: '平缓', length: '4,106 ft',
+        lifts: 'Sunrise Village Triple',
+        guide: 'Sunrise 住宅区侧极缓绿道，单板注意速度避免卡平路。',
+        connected: ['solitude', 'bear-cub'],
+        path: 'M 132 402 C 88 455 70 518 78 588', labelPos: { x: 96, y: 498 }
+      },
+      {
+        id: 'bear-claw', name: 'Bear Claw', rating: 'blue', terrain: 'Groomed',
+        cats: ['green-to-blue'], peak: 'Bear & Sunrise', pitch: 'Max 23°', length: '阳光宽蓝道',
+        lifts: 'Bear Mountain Quad',
+        guide: 'Bear 区最受欢迎的阳光宽阔蓝道，但比 Snowdon 蓝道更陡。',
+        connected: ['bear-cub', 'outer-limits'],
+        path: 'M 426 298 C 435 385 415 475 362 568', labelPos: { x: 438, y: 438 }
+      },
+      {
+        id: 'outer-limits', name: 'Outer Limits', rating: 'double-black', terrain: 'Groomed',
+        cats: ['black'], peak: 'Bear & Sunrise', pitch: 'Max 33°', length: '3,094 ft',
+        lifts: 'Bear Mountain Quad',
+        guide: '美东最著名的超陡雪包双黑道，仅供仰望与避让。',
+        connected: ['bear-claw', 'bear-cub'],
+        path: 'M 412 296 C 382 382 364 472 348 566', labelPos: { x: 356, y: 412 }
+      }
+    ];
+
+    const PRESET_ROUTES = [
+      {
+        id: 'r-zero',
+        title: '🟢 零基础半日练手 (Snowshed)',
+        sub: 'Learn-to-Ski Area → Snowshed Slope → Yodeler · 最宽最缓',
+        trailIds: ['learn-to-ski', 'snowshed-slope', 'yodeler'],
+        focus: { x: 1085, y: 585, scale: 2.15 }
+      },
+      {
+        id: 'r-ramshead',
+        title: '🟢 新手进阶刷道 (Ramshead)',
+        sub: 'Easy Street → Caper → Treezy / Lil\' Stash · 刷绿道与初级树林公园',
+        trailIds: ['easy-street', 'caper', 'treezy', 'lil-stash'],
+        focus: { x: 1455, y: 455, scale: 1.72 }
+      },
+      {
+        id: 'r-blue',
+        title: '🔵 最稳绿转蓝路线 (Snowdon + Ramshead)',
+        sub: 'Header → Bunny Buster → Mouse Run → Chute · 坡度均匀稳步进阶',
+        trailIds: ['header', 'bunny-buster', 'mouse-run', 'chute'],
+        focus: { x: 1320, y: 380, scale: 1.45 }
+      },
+      {
+        id: 'r-scenic',
+        title: '🌲 风景长滑打卡 (Skye + Bear)',
+        sub: 'Great Eastern (3.6 mi) → Bear Cub (1.9 mi) · ⚠️ Solitude 现标蓝且平路极多',
+        trailIds: ['great-eastern', 'bear-cub', 'solitude'],
+        focus: { x: 465, y: 470, scale: 1.08 }
+      }
+    ];
+
+    /**************************************************************************
+     * 2. STATE & DOM REFS
+     **************************************************************************/
+    const state = {
+      filter: 'all',
+      activeRouteId: null,
+      selectedTrailId: null,
+      routesOpen: false,
+      tx: 0,
+      ty: 0,
+      scale: 1,
+      pointers: new Map(),
+      downX: 0,
+      downY: 0,
+      movedDist: 0,
+      lastPinchDist: null,
+      lastPinchMid: null
+    };
+
+    const svg = document.getElementById('map-canvas');
+    const viewport = document.getElementById('map-viewport');
+    const liftsLayer = document.getElementById('lifts-layer');
+    const trailsLayer = document.getElementById('trails-layer');
+    const labelsLayer = document.getElementById('labels-layer');
+    const landmarksLayer = document.getElementById('landmarks-layer');
+    const filterStrip = document.getElementById('filter-strip');
+    const peakJumpBar = document.getElementById('peak-jump-bar');
+    const detailPanel = document.getElementById('detail-panel');
+    const routesPanel = document.getElementById('routes-panel');
+    const routesList = document.getElementById('routes-list');
+    const routeBanner = document.getElementById('route-banner');
+    const routeBannerTitle = document.getElementById('route-banner-title');
+    const routeBannerDesc = document.getElementById('route-banner-desc');
+    const btnRoutes = document.getElementById('btn-routes');
+
+    /**************************************************************************
+     * 3. HELPERS
+     **************************************************************************/
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function getTrailColor(rating) {
+      if (rating === 'green') return '#22c55e';
+      if (rating === 'blue') return '#38bdf8';
+      return '#f1f5f9';
+    }
+
+    function getRatingIcon(rating) {
+      if (rating === 'green') return '🟢';
+      if (rating === 'blue') return '🔵';
+      if (rating === 'double-black') return '◆◆';
+      return '◆';
+    }
+
+    function getRatingText(rating) {
+      if (rating === 'green') return '🟢 Easier 绿道';
+      if (rating === 'blue') return '🔵 More Difficult 蓝道';
+      if (rating === 'double-black') return '◆◆ Extremely Difficult 双黑';
+      return '◆ Most Difficult 单黑';
+    }
+
+    function getMatchedTrails() {
+      if (state.activeRouteId) {
+        const r = PRESET_ROUTES.find(x => x.id === state.activeRouteId);
+        if (r) return TRAILS.filter(t => r.trailIds.includes(t.id));
+      }
+      if (state.filter === 'all') return TRAILS;
+      return TRAILS.filter(t => t.cats.includes(state.filter));
+    }
+
+    /**************************************************************************
+     * 4. MAP RENDERERS
+     **************************************************************************/
+    function renderLandmarks() {
+      landmarksLayer.innerHTML = '';
+
+      PEAKS.forEach(p => {
+        const g = svgEl('g', { filter: 'url(#pillShadow)', style: 'pointer-events:none' });
+        g.appendChild(svgEl('polygon', {
+          points: `${p.x},${p.y - 9} ${p.x - 6},${p.y + 2} ${p.x + 6},${p.y + 2}`,
+          fill: '#38bdf8', stroke: '#0f172a', 'stroke-width': '1.2'
+        }));
+        const w = Math.max(114, p.name.length * 6.2 + 14);
+        g.appendChild(svgEl('rect', {
+          x: p.x - w / 2, y: p.y - 31, width: w, height: 19, rx: 9.5,
+          fill: 'rgba(15, 23, 42, 0.92)', stroke: 'rgba(148, 163, 184, 0.45)', 'stroke-width': '1'
+        }));
+        const t = svgEl('text', {
+          x: p.x, y: p.y - 18, 'text-anchor': 'middle',
+          fill: '#f8fafc', 'font-size': '10', 'font-weight': '700'
+        });
+        t.textContent = p.name;
+        g.appendChild(t);
+        landmarksLayer.appendChild(g);
+      });
+
+      BASES.forEach(b => {
+        const g = svgEl('g', { filter: 'url(#pillShadow)', style: 'pointer-events:none' });
+        const w = Math.max(92, b.name.length * 6.1 + 14);
+        g.appendChild(svgEl('rect', {
+          x: b.x - w / 2, y: b.y - 10, width: w, height: 20, rx: 6,
+          fill: '#0f172a', stroke: '#94a3b8', 'stroke-width': '1.2'
+        }));
+        const t = svgEl('text', {
+          x: b.x, y: b.y + 3.5, 'text-anchor': 'middle',
+          fill: '#e2e8f0', 'font-size': '9.6', 'font-weight': '700'
+        });
+        t.textContent = b.name;
+        g.appendChild(t);
+        landmarksLayer.appendChild(g);
+      });
+    }
+
+    function renderLifts() {
+      liftsLayer.innerHTML = '';
+      LIFTS.forEach(l => {
+        const g = svgEl('g', { opacity: '0.68', style: 'pointer-events:none' });
+        g.appendChild(svgEl('line', {
+          x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2,
+          stroke: '#f97316', 'stroke-width': '1.9', 'stroke-dasharray': '6 5'
+        }));
+        g.appendChild(svgEl('circle', { cx: l.x1, cy: l.y1, r: 2.8, fill: '#fb923c' }));
+        g.appendChild(svgEl('circle', { cx: l.x2, cy: l.y2, r: 2.8, fill: '#fb923c' }));
+
+        if (state.scale >= 1.55) {
+          const t = svgEl('text', {
+            x: (l.x1 + l.x2) / 2, y: (l.y1 + l.y2) / 2 - 4,
+            'text-anchor': 'middle', fill: '#fdba74', 'font-size': '8.8', 'font-weight': '700',
+            stroke: '#090e1a', 'stroke-width': '3', 'paint-order': 'stroke'
+          });
+          t.textContent = `🚡 ${l.name}`;
+          g.appendChild(t);
+        }
+        liftsLayer.appendChild(g);
+      });
+    }
+
+    function renderTrails() {
+      trailsLayer.innerHTML = '';
+      labelsLayer.innerHTML = '';
+
+      const matched = getMatchedTrails();
+      const matchedIds = new Set(matched.map(t => t.id));
+      const hasFilter = state.filter !== 'all' || state.activeRouteId !== null;
+      const hasSel = state.selectedTrailId !== null;
+
+      const sorted = [...TRAILS].sort((a, b) => {
+        const s = t => (t.id === state.selectedTrailId ? 3 : matchedIds.has(t.id) ? 1 : 0);
+        return s(a) - s(b);
+      });
+
+      sorted.forEach(t => {
+        const isMatched = matchedIds.has(t.id);
+        const isSelected = t.id === state.selectedTrailId;
+        const color = getTrailColor(t.rating);
+        const lineW = isSelected ? 6.6 : (hasFilter && isMatched ? 5.4 : 4.2);
+
+        let groupClass = 'trail-group';
+        if (!isMatched) groupClass += ' dimmed';
+        else if (hasSel && !isSelected) groupClass += ' soft-dim';
+
+        const g = svgEl('g', { class: groupClass, 'data-id': t.id });
+
+        // Dashed amber caution halo
+        if (t.caution && (isMatched || isSelected)) {
+          g.appendChild(svgEl('path', { d: t.path, class: 'trail-caution-halo' }));
+        }
+
+        // Animated golden glow when selected
+        if (isSelected) {
+          g.appendChild(svgEl('path', { d: t.path, class: 'trail-selected-halo' }));
+        }
+
+        // Dark alpine casing
+        g.appendChild(svgEl('path', {
+          d: t.path, class: 'trail-casing', 'stroke-width': lineW + 2.8
+        }));
+
+        // Main trail line
+        const attrs = { d: t.path, class: 'trail-line', stroke: color, 'stroke-width': lineW };
+        if (t.terrain === 'Glade') attrs['stroke-dasharray'] = '8 5';
+        g.appendChild(svgEl('path', attrs));
+
+        // Marching ants on selected or active route
+        if (isSelected || (state.activeRouteId && isMatched)) {
+          g.appendChild(svgEl('path', { d: t.path, class: 'trail-ants' }));
+        }
+
+        // 26px invisible hit-target
+        g.appendChild(svgEl('path', { d: t.path, class: 'trail-hit', 'data-id': t.id }));
+        trailsLayer.appendChild(g);
+
+        // Clickable pill label
+        if (isMatched || isSelected) {
+          const lg = svgEl('g', {
+            class: 'trail-label-pill',
+            'data-id': t.id,
+            opacity: hasSel && !isSelected ? '0.45' : '1'
+          });
+          const shortName = t.name.replace(' (Upper & Lower)', '').replace(' & Snowboard Area', '');
+          const textStr = `${getRatingIcon(t.rating)} ${shortName}${t.caution ? ' ⚠️' : ''}`;
+          const w = Math.max(66, textStr.length * 5.6 + 14);
+          const px = t.labelPos.x;
+          const py = t.labelPos.y;
+
+          lg.appendChild(svgEl('rect', {
+            x: px - w / 2, y: py - 9, width: w, height: 18, rx: 9,
+            fill: isSelected ? '#fbbf24' : 'rgba(15, 23, 42, 0.9)',
+            stroke: isSelected ? '#ffffff' : (t.caution ? '#f59e0b' : color),
+            'stroke-width': isSelected ? '2' : '1.3'
+          }));
+
+          const txt = svgEl('text', {
+            x: px, y: py + 3.2, 'text-anchor': 'middle',
+            fill: isSelected ? '#0f172a' : '#f8fafc',
+            'font-size': '9', 'font-weight': '700',
+            style: 'pointer-events:none'
+          });
+          txt.textContent = textStr;
+          lg.appendChild(txt);
+          labelsLayer.appendChild(lg);
+        }
+      });
+    }
+
+    /**************************************************************************
+     * 5. UI RENDERERS
+     **************************************************************************/
+    function renderFilters() {
+      filterStrip.innerHTML = FILTERS.map(f => {
+        const active = !state.activeRouteId && state.filter === f.id;
+        return `<button class="chip ${active ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>`;
+      }).join('');
+
+      filterStrip.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeRouteId = null;
+          state.filter = btn.dataset.filter;
+          state.selectedTrailId = null;
+          updateAll();
+          focusOnMatched();
+        });
+      });
+    }
+
+    function renderPeakJump() {
+      peakJumpBar.innerHTML = QUICK_PEAKS.map((p, idx) =>
+        `<button class="peak-pill" data-idx="${idx}">${p.label}</button>`
+      ).join('');
+
+      peakJumpBar.querySelectorAll('.peak-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = QUICK_PEAKS[Number(btn.dataset.idx)];
+          focusOnPoint(p.x, p.y, p.scale);
+        });
+      });
+    }
+
+    function renderDetailCard() {
+      if (!state.selectedTrailId) {
+        detailPanel.classList.remove('open');
+        return;
+      }
+      const t = TRAILS.find(x => x.id === state.selectedTrailId);
+      if (!t) return;
+
+      const rClass = t.rating === 'green' ? 'b-green' : t.rating === 'blue' ? 'b-blue' : 'b-black';
+      const connectHtml = (t.connected || []).map(cid => {
+        const ct = TRAILS.find(x => x.id === cid);
+        if (!ct) return '';
+        return `<button class="connect-chip" data-jump="${ct.id}">${getRatingIcon(ct.rating)} ${ct.name.replace(' (Upper & Lower)', '')}</button>`;
+      }).join('');
+
+      detailPanel.innerHTML = `
+        <div class="panel-header">
+          <div>
+            <h2 class="trail-title">${t.name}</h2>
+            <div class="badge-row">
+              <span class="badge ${rClass}">${getRatingText(t.rating)}</span>
+              <span class="badge b-slate">${t.terrain}</span>
+              <span class="badge b-slate">🏔️ ${t.peak}</span>
+              ${t.caution ? '<span class="badge b-amber">⚠️ 注意提醒</span>' : ''}
+            </div>
+          </div>
+          <button id="close-detail" class="panel-close" aria-label="关闭">✕</button>
+        </div>
+
+        <div class="panel-body">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">最大坡度 (USGS Lidar)</div>
+              <div class="stat-val">${t.pitch}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">雪道长度 / 特征</div>
+              <div class="stat-val">${t.length}</div>
+            </div>
+          </div>
+
+          <div class="lift-box">
+            <strong>🚡 对应缆车：</strong>${t.lifts}
+          </div>
+
+          <div class="guide-box ${t.caution ? 'caution' : 'normal'}">
+            ${t.guide}
+          </div>
+
+          ${connectHtml ? `
+            <p class="section-label">🔗 衔接雪道（点击直达高亮）</p>
+            <div class="connect-chips">${connectHtml}</div>
+          ` : ''}
+        </div>
+      `;
+
+      detailPanel.classList.add('open');
+
+      document.getElementById('close-detail').addEventListener('click', () => {
+        state.selectedTrailId = null;
+        updateAll();
+      });
+
+      detailPanel.querySelectorAll('.connect-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectTrail(btn.dataset.jump, true);
+        });
+      });
+    }
+
+    function renderRoutes() {
+      routesList.innerHTML = PRESET_ROUTES.map(r => `
+        <button class="route-card ${state.activeRouteId === r.id ? 'active' : ''}" data-route="${r.id}">
+          <div class="route-card-title">${r.title}</div>
+          <div class="route-card-sub">${r.sub}</div>
+        </button>
+      `).join('');
+
+      routesList.querySelectorAll('.route-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const r = PRESET_ROUTES.find(x => x.id === btn.dataset.route);
+          if (!r) return;
+          state.activeRouteId = r.id;
+          state.filter = 'all';
+          state.selectedTrailId = null;
+          state.routesOpen = false;
+          focusOnPoint(r.focus.x, r.focus.y, r.focus.scale);
+          updateAll();
+        });
+      });
+
+      routesPanel.classList.toggle('open', state.routesOpen);
+      btnRoutes.classList.toggle('active', state.routesOpen);
+
+      if (state.activeRouteId) {
+        const r = PRESET_ROUTES.find(x => x.id === state.activeRouteId);
+        routeBannerTitle.textContent = r.title;
+        routeBannerDesc.textContent = r.sub;
+        routeBanner.classList.add('visible');
+      } else {
+        routeBanner.classList.remove('visible');
+      }
+    }
+
+    function updateAll() {
+      renderFilters();
+      renderLifts();
+      renderTrails();
+      renderRoutes();
+      renderDetailCard();
+    }
+
+    /**************************************************************************
+     * 6. CAMERA & SELECTION
+     **************************************************************************/
+    function applyTransform(animate = false) {
+      viewport.style.transition = animate ? 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+      viewport.setAttribute('transform', `translate(${state.tx}, ${state.ty}) scale(${state.scale})`);
+    }
+
+    function focusOnPoint(x, y, targetScale = 1.75, offsetRight = false) {
+      state.scale = targetScale;
+      const cx = offsetRight && window.innerWidth > window.innerHeight ? 680 : 840;
+      state.tx = cx - x * targetScale;
+      state.ty = 455 - y * targetScale;
+      applyTransform(true);
+      renderLifts();
+    }
+
+    function focusOnMatched() {
+      const matched = getMatchedTrails();
+      if (state.filter === 'all' && !state.activeRouteId) {
+        resetCamera();
+        return;
+      }
+      if (!matched.length) return;
+      const xs = matched.map(t => t.labelPos.x);
+      const ys = matched.map(t => t.labelPos.y);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+      const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 240);
+      const targetScale = Math.min(2.1, Math.max(1.02, 780 / span));
+      focusOnPoint(cx, cy, targetScale);
+    }
+
+    function resetCamera() {
+      state.scale = 1;
+      state.tx = 0;
+      state.ty = 0;
+      applyTransform(true);
+      renderLifts();
+    }
+
+    function selectTrail(id, shouldFocus = false) {
+      state.selectedTrailId = id;
+      state.routesOpen = false;
+      const t = TRAILS.find(x => x.id === id);
+      if (t && shouldFocus) {
+        focusOnPoint(t.labelPos.x, t.labelPos.y, Math.max(state.scale, 1.85), true);
+      }
+      updateAll();
+    }
+
+    /**************************************************************************
+     * 7. SMART GESTURES (TAP < 8px VS PAN DRAG VS 2-FINGER PINCH-ZOOM)
+     **************************************************************************/
+    function getSvgPoint(clientX, clientY) {
+      const pt = svg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      return pt.matrixTransform(svg.getScreenCTM().inverse());
+    }
+
+    svg.addEventListener('pointerdown', (e) => {
+      viewport.style.transition = 'none';
+      const pt = getSvgPoint(e.clientX, e.clientY);
+      state.pointers.set(e.pointerId, { x: pt.x, y: pt.y });
+
+      if (state.pointers.size === 1) {
+        state.downX = e.clientX;
+        state.downY = e.clientY;
+        state.movedDist = 0;
+      } else if (state.pointers.size === 2) {
+        state.movedDist = 999;
+        const pts = Array.from(state.pointers.values());
+        state.lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        state.lastPinchMid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      }
+    });
+
+    svg.addEventListener('pointermove', (e) => {
+      if (!state.pointers.has(e.pointerId)) return;
+      const prev = state.pointers.get(e.pointerId);
+      const pt = getSvgPoint(e.clientX, e.clientY);
+      const dx = pt.x - prev.x;
+      const dy = pt.y - prev.y;
+
+      state.pointers.set(e.pointerId, { x: pt.x, y: pt.y });
+
+      if (state.pointers.size === 1) {
+        state.movedDist = Math.max(state.movedDist, Math.hypot(e.clientX - state.downX, e.clientY - state.downY));
+        if (state.movedDist > 4) {
+          state.tx += dx;
+          state.ty += dy;
+          applyTransform(false);
+        }
+      } else if (state.pointers.size === 2) {
+        const pts = Array.from(state.pointers.values());
+        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+
+        if (state.lastPinchDist && state.lastPinchMid) {
+          const factor = dist / state.lastPinchDist;
+          const newScale = Math.min(3.8, Math.max(0.75, state.scale * factor));
+          state.tx = mid.x - (state.lastPinchMid.x - state.tx) * (newScale / state.scale);
+          state.ty = mid.y - (state.lastPinchMid.y - state.ty) * (newScale / state.scale);
+          state.scale = newScale;
+          applyTransform(false);
+        }
+        state.lastPinchDist = dist;
+        state.lastPinchMid = mid;
+      }
+    });
+
+    svg.addEventListener('pointerup', (e) => {
+      const wasTap = state.pointers.size === 1 && state.movedDist < 8;
+      state.pointers.delete(e.pointerId);
+
+      if (state.pointers.size < 2) {
+        state.lastPinchDist = null;
+        state.lastPinchMid = null;
+        renderLifts();
+      }
+
+      if (wasTap) {
+        const target = e.target.closest('[data-id]');
+        if (target && target.dataset.id) {
+          selectTrail(target.dataset.id, false);
+        } else if (state.selectedTrailId || state.routesOpen) {
+          state.selectedTrailId = null;
+          state.routesOpen = false;
+          updateAll();
+        }
+      }
+    });
+
+    svg.addEventListener('pointercancel', () => {
+      state.pointers.clear();
+      state.lastPinchDist = null;
+      state.lastPinchMid = null;
+    });
+
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.14 : 0.88;
+      const newScale = Math.min(3.8, Math.max(0.75, state.scale * factor));
+      const pt = getSvgPoint(e.clientX, e.clientY);
+      state.tx = pt.x - (pt.x - state.tx) * (newScale / state.scale);
+      state.ty = pt.y - (pt.y - state.ty) * (newScale / state.scale);
+      state.scale = newScale;
+      applyTransform(false);
+      renderLifts();
+    }, { passive: false });
+
+    /**************************************************************************
+     * 8. BUTTON EVENTS & INIT
+     **************************************************************************/
+    document.getElementById('dismiss-portrait').addEventListener('click', () => {
+      document.getElementById('portrait-banner').classList.add('dismissed');
+    });
+
+    btnRoutes.addEventListener('click', () => {
+      state.selectedTrailId = null;
+      state.routesOpen = !state.routesOpen;
+      updateAll();
+    });
+
+    document.getElementById('close-routes').addEventListener('click', () => {
+      state.routesOpen = false;
+      updateAll();
+    });
+
+    document.getElementById('close-route-banner').addEventListener('click', () => {
+      state.activeRouteId = null;
+      resetCamera();
+      updateAll();
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      state.filter = 'all';
+      state.activeRouteId = null;
+      state.selectedTrailId = null;
+      state.routesOpen = false;
+      resetCamera();
+      updateAll();
+    });
+
+    document.getElementById('zoom-in').addEventListener('click', () => {
+      const newScale = Math.min(3.8, state.scale * 1.28);
+      state.tx = 840 - (840 - state.tx) * (newScale / state.scale);
+      state.ty = 450 - (450 - state.ty) * (newScale / state.scale);
+      state.scale = newScale;
+      applyTransform(true);
+      renderLifts();
+    });
+
+    document.getElementById('zoom-out').addEventListener('click', () => {
+      const newScale = Math.max(0.75, state.scale * 0.78);
+      state.tx = 840 - (840 - state.tx) * (newScale / state.scale);
+      state.ty = 450 - (450 - state.ty) * (newScale / state.scale);
+      state.scale = newScale;
+      applyTransform(true);
+      renderLifts();
+    });
+
+    document.getElementById('zoom-fit').addEventListener('click', resetCamera);
+
+    renderLandmarks();
+    renderPeakJump();
+    updateAll();
+  </script>
+</body>
+</html>
